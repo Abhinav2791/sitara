@@ -1,0 +1,1024 @@
+<!-- ============================================================
+     HERO SECTION — CINEMATIC PALACE REVEAL
+     ============================================================ -->
+<section id="home" class="hero" aria-label="Hero">
+  <!-- Cinematic Multi-Layer Backgrounds -->
+  <div class="hero__bg">
+    <!-- Grand Interior Background (GPU-accelerated parallax outside NgZone) -->
+    <img src="assets/sitara/interior/interior.jpg"
+         alt="Sitara Grand Dining Hall with Crystal Chandeliers"
+         class="hero__bg-img hero__bg-img--interior is-active"
+         loading="eager">
+    <!-- Cinematic overlay layers -->
+    <div class="hero__gradient-overlay"></div>
+    <div class="hero__vignette"></div>
+    <div class="hero__ambient-glow"></div>
+  </div>
+
+  <!-- Floating Gold Particle Constellation (Lightweight count for smooth 60 FPS) -->
+  <div class="hero__particles" aria-hidden="true">
+    <span *ngFor="let i of [1,2,3,4,5,6]" class="hero__particle" [style.--n]="i"></span>
+  </div>
+
+  <!-- Decorative Gold Frame Borders -->
+  <div class="hero__frame" aria-hidden="true">
+    <div class="hero__frame-corner hero__frame-corner--tl"></div>
+    <div class="hero__frame-corner hero__frame-corner--tr"></div>
+    <div class="hero__frame-corner hero__frame-corner--bl"></div>
+    <div class="hero__frame-corner hero__frame-corner--br"></div>
+  </div>
+
+  <!-- Hero Main Content -->
+  <div class="hero__content container">
+    <div class="hero__center">
+
+      <!-- Top Prestige Badge -->
+      <div class="hero__eyebrow reveal-hidden">
+        <span class="eyebrow-line"></span>
+        <span class="eyebrow-text">✦ THE PALACE OF FINE DINING &bull; RAJAHMUNDRY ✦</span>
+        <span class="eyebrow-line"></span>
+      </div>
+
+      <!-- Main Headline -->
+      <h1 class="hero__heading reveal-hidden">
+        <span class="hero__heading-line1">Where Royal Heritage Meets</span>
+        <span class="hero__heading-line2 gold-shimmer-title">Extraordinary Dining</span>
+      </h1>
+
+      <!-- Decorative Ornament -->
+      <div class="hero__ornament reveal-hidden" aria-hidden="true">
+        <span class="ornament-line ornament-line--left"></span>
+        <span class="ornament-star">✦</span>
+        <span class="ornament-diamond">◆</span>
+        <span class="ornament-star">✦</span>
+        <span class="ornament-line ornament-line--right"></span>
+      </div>
+
+      <!-- Tagline Description -->
+      <p class="hero__description reveal-hidden">
+        Step into Rajamahendravaram's premier culinary destination.
+        Rich aromatic Mughlai flavours, vaulted crystal chandelier halls,
+        and genuine Indian hospitality crafted for every royal celebration.
+      </p>
+
+      <!-- CTA Buttons -->
+      <div class="hero__actions reveal-hidden">
+        <a class="btn-primary hero-btn-primary" href="#reservation" (click)="scrollTo('reservation'); $event.preventDefault()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+          <span>Reserve Your Table</span>
+        </a>
+        <a class="btn-outline hero-btn-outline" href="/menu" (click)="router.navigateByUrl('/menu'); $event.preventDefault()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"></path>
+            <rect x="9" y="3" width="6" height="4" rx="1" ry="1"></rect>
+            <line x1="9" y1="12" x2="15" y2="12"></line>
+            <line x1="9" y1="16" x2="13" y2="16"></line>
+          </svg>
+          <span>Explore Royal Menu</span>
+        </a>
+      </div>
+
+      <!-- Quick Stats Row (Uniform Equal-Width Equal-Height Grid) -->
+      <div class="hero__stats reveal-hidden">
+        <div class="hero-stat">
+          <span class="hero-stat__num">4.8<span class="hero-stat__star">★</span></span>
+          <span class="hero-stat__label">Google Rating</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat__num">4,450+</span>
+          <span class="hero-stat__label">Verified Reviews</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat__num">20+</span>
+          <span class="hero-stat__label">Years Legacy</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat__num">6</span>
+          <span class="hero-stat__label">Cuisine Styles</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Concierge Booking Bar -->
+    <div class="hero-booking-bar reveal-hidden">
+      <div class="booking-bar-header">
+        <span class="booking-bar-tag">✦ CONCIERGE TABLE RESERVATION</span>
+        <span class="booking-bar-hours">Open Today: Lunch 11:30 AM – 3:30 PM &bull; Dinner 6:30 PM – 10:20 PM</span>
+      </div>
+
+      <div class="booking-bar-form">
+        <div class="booking-bar-field">
+          <label for="qb-date">Dining Date</label>
+          <input type="date" id="qb-date" #qbDate [value]="quickDate" [min]="minDate" class="booking-input">
+        </div>
+        <div class="booking-bar-field">
+          <label for="qb-time">Preferred Time</label>
+          <select id="qb-time" #qbTime [value]="quickTime" class="booking-input">
+            <optgroup label="Lunch">
+              <option value="12:00">12:00 PM</option>
+              <option value="12:30">12:30 PM</option>
+              <option value="13:30">1:30 PM</option>
+              <option value="14:30">2:30 PM</option>
+            </optgroup>
+            <optgroup label="Dinner">
+              <option value="19:00">7:00 PM</option>
+              <option value="19:30">7:30 PM</option>
+              <option value="20:30">8:30 PM</option>
+              <option value="21:15">9:15 PM</option>
+            </optgroup>
+          </select>
+        </div>
+        <div class="booking-bar-field">
+          <label for="qb-guests">Party Size</label>
+          <select id="qb-guests" #qbGuests [value]="quickGuests" class="booking-input">
+            <option value="2">2 Guests (Couple)</option>
+            <option value="4">4 Guests (Family)</option>
+            <option value="6">6 Guests (Party)</option>
+            <option value="8">8+ Guests (VIP Group)</option>
+          </select>
+        </div>
+        <button class="btn-primary booking-bar-btn" (click)="applyQuickBooking(qbDate.value, qbTime.value, qbGuests.value)">
+          <span>Check Availability</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </button>
+      </div>
+
+      <div class="booking-trust-strip">
+        <div class="trust-badge">
+          <span class="trust-star">★</span>
+          <strong>4.8 / 5 Rating</strong>
+          <span>(4,450+ Google Patrons)</span>
+        </div>
+        <div class="trust-dot">&bull;</div>
+        <div class="trust-badge">
+          <span class="trust-icon">🏛️</span>
+          <span>Grand Vaulted Hall &amp; AC Booths</span>
+        </div>
+        <div class="trust-dot">&bull;</div>
+        <div class="trust-badge">
+          <span class="trust-icon">🚗</span>
+          <span>Complimentary Valet Parking</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll Down Indicator (Placed cleanly in normal flow below the booking bar) -->
+    <button class="hero__scroll" (click)="scrollTo('story')" aria-label="Scroll to our story">
+      <span class="hero__scroll-label">EXPLORE</span>
+      <div class="hero__scroll-arrow">
+        <span></span>
+        <span></span>
+      </div>
+    </button>
+  </div>
+</section>
+
+<!-- ============================================================
+     HERO HIGHLIGHTS & PRESTIGE FEATURES RIBBON
+     ============================================================ -->
+<section class="hero-highlights" aria-label="Hotel Highlights">
+  <div class="container">
+    <div class="highlights-grid">
+      <!-- Feature 1: Multi Cuisine Art -->
+      <div class="highlight-item reveal-hidden">
+        <div class="highlight-item__icon-wrap">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="highlight-svg" aria-hidden="true">
+            <path d="M18 8h1a4 4 0 0 1 0 8h-1"></path>
+            <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path>
+            <line x1="6" y1="1" x2="6" y2="4"></line>
+            <line x1="10" y1="1" x2="10" y2="4"></line>
+            <line x1="14" y1="1" x2="14" y2="4"></line>
+          </svg>
+        </div>
+        <div class="highlight-item__content">
+          <h4>Multi-Cuisine Artistry</h4>
+          <p>Mughlai, Andhra, Tandoori & Authentic Indo-Chinese</p>
+        </div>
+      </div>
+
+      <!-- Feature 2: Grand Architecture -->
+      <div class="highlight-item reveal-hidden">
+        <div class="highlight-item__icon-wrap">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="highlight-svg" aria-hidden="true">
+            <path d="M3 21h18M3 7v14M21 7v14M6 7V3h12v4M10 11v6M14 11v6"></path>
+          </svg>
+        </div>
+        <div class="highlight-item__content">
+          <h4>Grand Hall & Family Booths</h4>
+          <p>Sculpted vault ceiling & cushioned private family seating</p>
+        </div>
+      </div>
+
+      <!-- Feature 3: Valet Parking -->
+      <div class="highlight-item reveal-hidden">
+        <div class="highlight-item__icon-wrap">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="highlight-svg" aria-hidden="true">
+            <rect x="1" y="3" width="15" height="13"></rect>
+            <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+            <circle cx="5.5" cy="18.5" r="2.5"></circle>
+            <circle cx="18.5" cy="18.5" r="2.5"></circle>
+          </svg>
+        </div>
+        <div class="highlight-item__content">
+          <h4>Valet & Dedicated Parking</h4>
+          <p>Convenient arrival on JN Road, Rajahmundry</p>
+        </div>
+      </div>
+
+      <!-- Feature 4: Royal Celebrations -->
+      <div class="highlight-item reveal-hidden">
+        <div class="highlight-item__icon-wrap">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="highlight-svg" aria-hidden="true">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+          </svg>
+        </div>
+        <div class="highlight-item__content">
+          <h4>Royal Banquets & Feasts</h4>
+          <p>Milestones, birthday galas & memorable reunions</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     THE SITARA EXPERIENCE & HERITAGE (Story)
+     ============================================================ -->
+<section id="story" class="story" aria-labelledby="story-heading">
+  <div class="story__bg-glow" aria-hidden="true"></div>
+
+  <div class="container">
+    <div class="story__grid">
+      <!-- Image column with luxury framing & seal badge -->
+      <div class="story__image-col">
+        <div class="story__img-frame reveal-hidden">
+          <img src="assets/sitara/interior/interior.jpg"
+               alt="Grand dining room with chandeliers at Sitara Restaurant"
+               loading="lazy" class="story__main-img">
+          
+          <!-- Golden Corner Filigree -->
+          <div class="story__filigree story__filigree--tl" aria-hidden="true"></div>
+          <div class="story__filigree story__filigree--tr" aria-hidden="true"></div>
+          <div class="story__filigree story__filigree--bl" aria-hidden="true"></div>
+          <div class="story__filigree story__filigree--br" aria-hidden="true"></div>
+        </div>
+
+        <!-- Floating Wax Seal Badge -->
+        <div class="story__seal-badge reveal-hidden" aria-hidden="true">
+          <div class="seal-inner">
+            <span class="seal-star">✦</span>
+            <span class="seal-title">EST. RAJAHMUNDRY</span>
+            <span class="seal-sub">20+ YEARS</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Text column -->
+      <div class="story__text-col">
+        <p class="section-label reveal-hidden">THE SITARA LEGACY</p>
+        
+        <h2 id="story-heading" class="story__heading reveal-hidden">
+          A Sanctuary of<br>
+          <span class="gold-shimmer-title">Unrivalled Hospitality</span>
+        </h2>
+        
+        <div class="gold-divider gold-divider--left reveal-hidden"></div>
+        
+        <p class="story__body reveal-hidden">
+          <strong>Sitara</strong> — meaning <em>star</em> in Sanskrit & Urdu — was conceived as an ode to timeless culinary grandeur in the heart of Rajahmundry. Located prominently on Jawaharlal Nehru Road, our palace brings together regal Mughlai heritage, vibrant Andhra zest, and delicate Oriental craft under one magnificent roof.
+        </p>
+        
+        <p class="story__body reveal-hidden">
+          From the hypnotic aroma of clay-pot dum biryanis to sizzling tandoori delicacies kissed by open flame, every recipe is elevated through stone-ground spices, pure ghee, and unhurried craftsmanship.
+        </p>
+
+        <!-- 3 Interactive Pillars of Craft -->
+        <div class="story__pillars reveal-hidden">
+          <div class="pillar-card">
+            <div class="pillar-icon">🏺</div>
+            <div class="pillar-text">
+              <h5>Slow-Cooked Dum Artistry</h5>
+              <p>Clay-pot sealed biryanis steeped for 6 hours with pure saffron and shahi whole spices.</p>
+            </div>
+          </div>
+
+          <div class="pillar-card">
+            <div class="pillar-icon">🌿</div>
+            <div class="pillar-text">
+              <h5>Stone-Ground Fresh Masalas</h5>
+              <p>In-house spice blending daily with zero preservatives, zero artificial additives.</p>
+            </div>
+          </div>
+
+          <div class="pillar-card">
+            <div class="pillar-icon">👑</div>
+            <div class="pillar-text">
+              <h5>Royal Courteous Service</h5>
+              <p>Five-star gracious hospitality tailored to ensure your family feels truly treasured.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Story Details & Hours -->
+        <div class="story__details reveal-hidden">
+          <div class="story__detail">
+            <span class="story__detail-icon" aria-hidden="true">🕐</span>
+            <div>
+              <strong>Lunch Service</strong>
+              <span>{{ config.lunchHours }}</span>
+            </div>
+          </div>
+          <div class="story__detail">
+            <span class="story__detail-icon" aria-hidden="true">🌙</span>
+            <div>
+              <strong>Dinner Service</strong>
+              <span>{{ config.dinnerHours }}</span>
+            </div>
+          </div>
+          <div class="story__detail">
+            <span class="story__detail-icon" aria-hidden="true">📍</span>
+            <div>
+              <strong>Location</strong>
+              <span>JN Road, Rajamahendravaram</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="story__actions reveal-hidden">
+          <a class="btn-primary" href="#reservation" (click)="scrollTo('reservation'); $event.preventDefault()">
+            <span>Reserve Table</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+          <a class="btn-outline" [href]="'tel:' + config.phone">
+            <span>☎ Direct Concierge</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SIGNATURE DISHES: THE TASTE GALLERY (INTERACTIVE)
+     ============================================================ -->
+<section id="signature" class="signature" aria-labelledby="signature-heading">
+  <div class="signature__bg" aria-hidden="true"></div>
+
+  <div class="container">
+    <div class="signature__header">
+      <p class="section-label reveal-hidden">THE TASTE GALLERY</p>
+      <h2 id="signature-heading" class="signature__heading reveal-hidden">
+        Celebrated Signature Dishes
+      </h2>
+      <p class="signature__subtext reveal-hidden">
+        A royal curation of Sitara's most renowned culinary masterpieces, crafted fresh to order.
+      </p>
+
+      <!-- Interactive Category Filter Bar -->
+      <div class="dish-filters-bar reveal-hidden" role="group" aria-label="Filter dishes by category">
+        <button class="filter-chip" [class.active]="selectedDishCategory === 'all'" (click)="setDishCategory('all')">
+          ✦ All Signatures
+        </button>
+        <button class="filter-chip" [class.active]="selectedDishCategory === 'biryani'" (click)="setDishCategory('biryani')">
+          🍗 Royal Biryanis
+        </button>
+        <button class="filter-chip" [class.active]="selectedDishCategory === 'starters'" (click)="setDishCategory('starters')">
+          🔥 Tandoori & Starters
+        </button>
+        <button class="filter-chip" [class.active]="selectedDishCategory === 'curry'" (click)="setDishCategory('curry')">
+          🍛 Chef's Curries
+        </button>
+        <button class="filter-chip" [class.active]="selectedDishCategory === 'veg'" (click)="setDishCategory('veg')">
+          🟢 Pure Vegetarian
+        </button>
+        <button class="filter-chip" [class.active]="selectedDishCategory === 'nonveg'" (click)="setDishCategory('nonveg')">
+          🔴 Royal Non-Veg
+        </button>
+      </div>
+    </div>
+
+    <!-- Dishes 3D Luxury Grid -->
+    <div class="signature__grid">
+      <article *ngFor="let dish of filteredSignatureDishes; let i = index"
+               class="dish-card reveal-hidden"
+               [style.--i]="i"
+               (click)="openModal(dish)"
+               (keydown.enter)="openModal(dish)"
+               tabindex="0"
+               role="button"
+               [attr.aria-label]="'View details for ' + dish.name">
+        <div class="dish-card__img-wrap">
+          <img [src]="dish.image || 'assets/sitara/food/biryani.jpg'"
+               [alt]="dish.name" loading="lazy"
+               class="dish-card__img">
+          <div class="dish-card__overlay" aria-hidden="true"></div>
+
+          <!-- Dietary Badge (Gilded capsule) -->
+          <div class="dish-card__dietary">
+            <span class="dietary-badge" [class.dietary-badge--veg]="dish.dietary === 'veg'"
+                  [class.dietary-badge--nonveg]="dish.dietary === 'non-veg'"
+                  [attr.aria-label]="dish.dietary === 'veg' ? 'Vegetarian' : 'Non-vegetarian'">
+              <span class="dietary-dot" aria-hidden="true"></span>
+              <span>{{ dish.dietary === 'veg' ? 'PURE VEG' : 'ROYAL NON-VEG' }}</span>
+            </span>
+          </div>
+
+          <!-- Special Gold Ribbons -->
+          <div class="dish-card__ribbon" *ngIf="dish.tags?.includes('bestseller') || dish.tags?.includes('house-special')">
+            <span *ngIf="dish.tags?.includes('bestseller')">👑 BESTSELLER</span>
+            <span *ngIf="dish.tags?.includes('house-special')">⭐ HOUSE SPECIAL</span>
+          </div>
+
+          <div class="dish-card__hover-label" aria-hidden="true">
+            <span>Explore Dish</span>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </div>
+        </div>
+
+        <div class="dish-card__info">
+          <div class="dish-card__category-row">
+            <p class="dish-card__category">{{ dish.category.replace('-', ' ').toUpperCase() }}</p>
+            <span *ngIf="dish.spiceLevel" class="dish-card__spice" [attr.aria-label]="'Spice level ' + dish.spiceLevel + ' of 3'">
+              {{ getSpiceStars(dish.spiceLevel) }}
+            </span>
+          </div>
+
+          <h3 class="dish-card__name">{{ dish.name }}</h3>
+          <p class="dish-card__desc">{{ dish.description }}</p>
+
+          <div class="dish-card__footer">
+            <span class="dish-card__explore-btn">View Recipe Details & Notes →</span>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <!-- View Full Menu CTA -->
+    <div class="signature__cta reveal-hidden">
+      <a class="btn-primary" href="/menu" (click)="router.navigateByUrl('/menu'); $event.preventDefault()">
+        <span>Explore Full Menu</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+          <polyline points="12 5 19 12 12 19"></polyline>
+        </svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     VIRTUAL AMBIENCE TOUR & ARCHITECTURAL SPACES (INTERACTIVE)
+     ============================================================ -->
+<section id="experience" class="experience" aria-labelledby="experience-heading">
+  <div class="container">
+    <div class="experience__header">
+      <p class="section-label reveal-hidden">ARCHITECTURAL SPACES</p>
+      <h2 id="experience-heading" class="experience__heading reveal-hidden">
+        Designed for Moments<br>
+        <span class="gold-shimmer-title">Worth Cherishing</span>
+      </h2>
+      <p class="experience__subtext reveal-hidden">
+        Explore our curated dining atmospheres, tailored for intimate family banquets, romantic evenings, and celebrations.
+      </p>
+
+      <!-- Space Selector Tabs -->
+      <div class="ambience-tabs-bar reveal-hidden" role="tablist" aria-label="Dining Hall Spaces">
+        <button *ngFor="let space of ambienceSpaces"
+                class="ambience-tab-btn"
+                [class.active]="activeAmbienceTab === space.id"
+                (click)="setAmbienceTab(space.id)"
+                role="tab"
+                [attr.aria-selected]="activeAmbienceTab === space.id">
+          <span>{{ space.title }}</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Active Showcase Card -->
+    <div class="ambience-showcase-card reveal-hidden">
+      <div class="showcase-img-wrap">
+        <img [src]="currentAmbience.image" [alt]="currentAmbience.title" class="showcase-img">
+        <div class="showcase-img-vignette"></div>
+        <div class="showcase-vibe-tag">
+          <span class="pulse-star">✦</span>
+          <span>{{ currentAmbience.vibe }}</span>
+        </div>
+      </div>
+
+      <div class="showcase-content">
+        <span class="showcase-label">FEATURED ATMOSPHERE</span>
+        <h3 class="showcase-title">{{ currentAmbience.title }}</h3>
+        <p class="showcase-tagline">{{ currentAmbience.tagline }}</p>
+        <div class="gold-divider gold-divider--left"></div>
+        <p class="showcase-desc">{{ currentAmbience.description }}</p>
+
+        <div class="showcase-meta">
+          <div class="meta-item">
+            <span class="meta-title">Capacity & Seating</span>
+            <span class="meta-value">{{ currentAmbience.capacity }}</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-title">Atmosphere</span>
+            <span class="meta-value">{{ currentAmbience.vibe }}</span>
+          </div>
+        </div>
+
+        <a class="btn-primary" href="#reservation" (click)="scrollTo('reservation'); $event.preventDefault()">
+          <span>Reserve Table in this Hall</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PATRON REVIEWS & VERIFIED GOOGLE RATINGS
+     ============================================================ -->
+<section id="reviews" class="reviews" aria-labelledby="reviews-heading">
+  <div class="container">
+    <div class="reviews__header">
+      <p class="section-label reveal-hidden">WORDS OF OUR PATRONS</p>
+      <h2 id="reviews-heading" class="reviews__heading reveal-hidden">
+        Experiences Worth Cherishing
+      </h2>
+      <p class="reviews__disclaimer reveal-hidden">
+        Authentic patron reviews sourced from our public Google Maps restaurant listing.
+      </p>
+    </div>
+
+    <!-- UNIFIED RATINGS & NUMBERS METRICS ROW (Same size, same height, perfect alignment) -->
+    <div class="ratings-metrics-row reveal-hidden">
+      <!-- Metric 1: Overall Google Rating -->
+      <div class="rating-metric-card">
+        <div class="metric-top">
+          <span class="metric-google-badge">
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
+              <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.26 21.36 7.33 24 12 24z"/>
+              <path fill="#FBBC05" d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.25C.45 8.18 0 9.98 0 12s.45 3.82 1.25 5.42l4.03-3.15z"/>
+              <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.33 0 3.26 2.64 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98z"/>
+            </svg>
+            <span>Google Verified</span>
+          </span>
+          <span class="metric-stars">★★★★★</span>
+        </div>
+        <div class="metric-score">4.8</div>
+        <div class="metric-title">Overall Patron Rating</div>
+        <p class="metric-sub">Godavari's highest rated</p>
+      </div>
+
+      <!-- Metric 2: Verified Diner Reviews -->
+      <div class="rating-metric-card">
+        <div class="metric-top">
+          <span class="metric-badge">Patron Reviews</span>
+          <span class="metric-stars">★★★★★</span>
+        </div>
+        <div class="metric-score">4,450+</div>
+        <div class="metric-title">Verified Google Reviews</div>
+        <p class="metric-sub">Rajahmundry's most reviewed</p>
+      </div>
+
+      <!-- Metric 3: Flavour & Taste -->
+      <div class="rating-metric-card">
+        <div class="metric-top">
+          <span class="metric-badge">Culinary Heritage</span>
+          <span class="metric-stars">★★★★★</span>
+        </div>
+        <div class="metric-score">4.9</div>
+        <div class="metric-title">Food Quality & Taste</div>
+        <p class="metric-sub">Dum Biryanis & Kebabs</p>
+      </div>
+
+      <!-- Metric 4: Recommend Rate -->
+      <div class="rating-metric-card">
+        <div class="metric-top">
+          <span class="metric-badge">Celebration Choice</span>
+          <span class="metric-stars">★★★★★</span>
+        </div>
+        <div class="metric-score">99%</div>
+        <div class="metric-title">Diner Recommendation</div>
+        <p class="metric-sub">Family feasts & celebrations</p>
+      </div>
+    </div>
+
+    <!-- PATRON TESTIMONIAL CARDS (All in same size, same heights, same alignment) -->
+    <div class="reviews-patron-grid">
+      <div *ngFor="let rev of curatedReviews" class="patron-card reveal-hidden">
+        <div class="patron-card__header">
+          <div class="patron-avatar">{{ rev.avatarInitials }}</div>
+          <div class="patron-meta">
+            <h4 class="patron-name">{{ rev.name }}</h4>
+            <span class="patron-role">{{ rev.role }}</span>
+          </div>
+          <div class="patron-rating">
+            <span class="star-gold">★★★★★</span>
+          </div>
+        </div>
+        <p class="patron-comment">“{{ rev.comment }}”</p>
+        <div class="patron-verified-strip">
+          <span class="check-icon">✓</span> Verified Dine-In Experience
+        </div>
+      </div>
+    </div>
+
+    <!-- Review on Google CTA Action Banner -->
+    <div class="reviews-cta-row reveal-hidden">
+      <a class="btn-outline review-btn" href="https://g.page/sitara-restaurant-rajahmundry" target="_blank" rel="noopener">
+        <span>Review Us on Google &bull; Over 4,450+ Diners</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+          <polyline points="15 3 21 3 21 9"></polyline>
+          <line x1="10" y1="14" x2="21" y2="3"></line>
+        </svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     INTERACTIVE VIP TABLE RESERVATION SUITE
+     ============================================================ -->
+<section id="reservation" class="reservation" aria-labelledby="reservation-heading">
+  <div class="reservation__bg-overlay" aria-hidden="true"></div>
+
+  <div class="container">
+    <div class="reservation__header">
+      <p class="section-label reveal-hidden">VIP TABLE RESERVATION</p>
+      <h2 id="reservation-heading" class="reservation__heading reveal-hidden">
+        Reserve Your Table<br>
+        <span class="gold-shimmer-title">At The Palace</span>
+      </h2>
+      <p class="reservation__subtext reveal-hidden">
+        Experience seamless hospitality. Request your preferred table and our team will confirm your booking by phone.
+      </p>
+    </div>
+
+    <div class="reservation__suite-grid">
+      <!-- Left Column: Real-Time Live VIP Pass Preview -->
+      <div class="reservation__pass-col reveal-hidden">
+        <div class="vip-pass-card">
+          <div class="pass-corner-filigree pass-corner--tl"></div>
+          <div class="pass-corner-filigree pass-corner--tr"></div>
+          <div class="pass-corner-filigree pass-corner--bl"></div>
+          <div class="pass-corner-filigree pass-corner--br"></div>
+
+          <div class="pass-header">
+            <div class="pass-crest">
+              <svg viewBox="0 0 40 40" class="pass-star-svg" aria-hidden="true">
+                <circle cx="20" cy="20" r="18" fill="none" stroke="#D4AF37" stroke-width="0.75" stroke-dasharray="2 4"/>
+                <path d="M20,4 L23,15 L35,12 L26,20 L35,28 L23,25 L20,36 L17,25 L5,28 L14,20 L5,12 L17,15 Z" fill="#D4AF37"/>
+                <circle cx="20" cy="20" r="2.5" fill="#FFFFFF"/>
+              </svg>
+            </div>
+            <div>
+              <span class="pass-brand">SITARA PALACE</span>
+              <span class="pass-type">VIP RESERVATION PASS</span>
+            </div>
+          </div>
+
+          <div class="pass-body">
+            <div class="pass-row">
+              <div class="pass-cell">
+                <span class="cell-label">GUEST NAME</span>
+                <span class="cell-val">{{ f['name'].value || 'Honoured Guest' }}</span>
+              </div>
+              <div class="pass-cell">
+                <span class="cell-label">PARTY SIZE</span>
+                <span class="cell-val">{{ f['guests'].value || 2 }} Guests</span>
+              </div>
+            </div>
+
+            <div class="pass-row">
+              <div class="pass-cell">
+                <span class="cell-label">DATE</span>
+                <span class="cell-val">{{ f['date'].value || 'Select Date' }}</span>
+              </div>
+              <div class="pass-cell">
+                <span class="cell-label">TIME</span>
+                <span class="cell-val">{{ f['time'].value ? f['time'].value + ' HRS' : 'Select Time' }}</span>
+              </div>
+            </div>
+
+            <div class="pass-row" *ngIf="f['occasion'].value">
+              <div class="pass-cell full-width">
+                <span class="cell-label">OCCASION</span>
+                <span class="cell-val occasion-highlight">{{ f['occasion'].value.toUpperCase() }}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="pass-footer">
+            <div class="pass-security-seal">
+              <span class="seal-icon">✦</span>
+              <span>LIVE RESERVATION DESK</span>
+            </div>
+            <div class="pass-phone">
+              <span>CALL CONCIERGE:</span>
+              <strong>{{ config.phone }}</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="pass-guarantee-note">
+          <span class="note-icon">🛡️</span>
+          <span>We respect your time. Instant priority seating confirmed directly via telephone.</span>
+        </div>
+      </div>
+
+      <!-- Right Column: Interactive Reservation Form -->
+      <div class="reservation__form-col reveal-hidden">
+        <!-- Success State -->
+        <div *ngIf="reservationState === 'success'" class="res-feedback res-feedback--success" role="alert">
+          <div class="res-feedback__icon">✓</div>
+          <h3>Reservation Request Received</h3>
+          <p>{{ reservationMessage }}</p>
+          <button class="btn-primary" (click)="reservationState = 'idle'">Make Another Request</button>
+        </div>
+
+        <!-- Error State -->
+        <div *ngIf="reservationState === 'error'" class="res-feedback res-feedback--error" role="alert">
+          <div class="res-feedback__icon">!</div>
+          <h3>Something Went Wrong</h3>
+          <p>{{ reservationMessage }}</p>
+          <button class="btn-primary" (click)="reservationState = 'idle'">Try Again</button>
+        </div>
+
+        <!-- Form -->
+        <form *ngIf="reservationState === 'idle' || reservationState === 'submitting'"
+              [formGroup]="reservationForm"
+              (ngSubmit)="submitReservation()"
+              class="luxury-res-form"
+              novalidate
+              aria-label="Table Reservation Form">
+
+          <!-- Interactive Party Size Selector Pills -->
+          <div class="form-pill-group">
+            <label class="pill-group-label">Select Party Size *</label>
+            <div class="pills-row">
+              <button type="button" class="select-pill" [class.active]="f['guests'].value === 2" (click)="setGuestCount(2)">2 Guests (Couple)</button>
+              <button type="button" class="select-pill" [class.active]="f['guests'].value === 4" (click)="setGuestCount(4)">4 Guests (Family)</button>
+              <button type="button" class="select-pill" [class.active]="f['guests'].value === 6" (click)="setGuestCount(6)">6 Guests (Group)</button>
+              <button type="button" class="select-pill" [class.active]="f['guests'].value >= 8" (click)="setGuestCount(8)">8+ VIP Banquet</button>
+            </div>
+          </div>
+
+          <!-- Date & Time Row -->
+          <div class="res-form__row">
+            <div class="res-form__field">
+              <label class="res-form__label" for="res-date">Reservation Date *</label>
+              <input id="res-date" class="res-form__input"
+                     [class.res-form__input--error]="f['date'].invalid && f['date'].touched"
+                     formControlName="date" type="date" [min]="minDate">
+              <span *ngIf="f['date'].invalid && f['date'].touched" class="res-form__error" role="alert">
+                Please select a date
+              </span>
+            </div>
+
+            <div class="res-form__field">
+              <label class="res-form__label" for="res-time">Preferred Time *</label>
+              <select id="res-time" class="res-form__input res-form__select"
+                      [class.res-form__input--error]="f['time'].invalid && f['time'].touched"
+                      formControlName="time">
+                <option value="" disabled>Select time slot</option>
+                <optgroup label="Lunch (11:30 AM – 3:30 PM)">
+                  <option value="11:30">11:30 AM</option>
+                  <option value="12:00">12:00 PM</option>
+                  <option value="12:30">12:30 PM</option>
+                  <option value="13:00">1:00 PM</option>
+                  <option value="13:30">1:30 PM</option>
+                  <option value="14:00">2:00 PM</option>
+                  <option value="14:30">2:30 PM</option>
+                </optgroup>
+                <optgroup label="Dinner (6:30 PM – 10:20 PM)">
+                  <option value="18:30">6:30 PM</option>
+                  <option value="19:00">7:00 PM</option>
+                  <option value="19:30">7:30 PM</option>
+                  <option value="20:00">8:00 PM</option>
+                  <option value="20:30">8:30 PM</option>
+                  <option value="21:00">9:00 PM</option>
+                  <option value="21:30">9:30 PM</option>
+                </optgroup>
+              </select>
+              <span *ngIf="f['time'].invalid && f['time'].touched" class="res-form__error" role="alert">
+                Please select a time
+              </span>
+            </div>
+          </div>
+
+          <!-- Name & Phone Row -->
+          <div class="res-form__row">
+            <div class="res-form__field">
+              <label class="res-form__label" for="res-name">Full Name *</label>
+              <input id="res-name" class="res-form__input"
+                     [class.res-form__input--error]="f['name'].invalid && f['name'].touched"
+                     formControlName="name" type="text" placeholder="e.g. Rajesh Varma"
+                     autocomplete="name">
+              <span *ngIf="f['name'].invalid && f['name'].touched" class="res-form__error" role="alert">
+                Please enter your full name
+              </span>
+            </div>
+
+            <div class="res-form__field">
+              <label class="res-form__label" for="res-phone">Phone Number * (for booking call)</label>
+              <input id="res-phone" class="res-form__input"
+                     [class.res-form__input--error]="f['phone'].invalid && f['phone'].touched"
+                     formControlName="phone" type="tel" placeholder="+91 98765 43210"
+                     autocomplete="tel">
+              <span *ngIf="f['phone'].invalid && f['phone'].touched" class="res-form__error" role="alert">
+                Please enter a valid phone number
+              </span>
+            </div>
+          </div>
+
+          <!-- Occasion Selector Pills -->
+          <div class="form-pill-group">
+            <label class="pill-group-label">Special Occasion (Optional)</label>
+            <div class="pills-row">
+              <button type="button" class="select-pill" [class.active]="f['occasion'].value === 'family'" (click)="setOccasion('family')">Family Dinner</button>
+              <button type="button" class="select-pill" [class.active]="f['occasion'].value === 'birthday'" (click)="setOccasion('birthday')">Birthday</button>
+              <button type="button" class="select-pill" [class.active]="f['occasion'].value === 'anniversary'" (click)="setOccasion('anniversary')">Anniversary</button>
+              <button type="button" class="select-pill" [class.active]="f['occasion'].value === 'business'" (click)="setOccasion('business')">Business</button>
+            </div>
+          </div>
+
+          <!-- Special Requests -->
+          <div class="res-form__field">
+            <label class="res-form__label" for="res-requests">Special Requests / Seating Preference</label>
+            <textarea id="res-requests" class="res-form__input res-form__textarea"
+                      formControlName="specialRequests"
+                      placeholder="e.g. Quiet booth, high chair for infant, pure vegetarian service preference, etc."
+                      rows="2"></textarea>
+          </div>
+
+          <!-- Submit Button -->
+          <button type="submit" class="btn-primary res-form__submit"
+                  [disabled]="reservationState === 'submitting'">
+            <span *ngIf="reservationState !== 'submitting'">Confirm VIP Reservation Request</span>
+            <span *ngIf="reservationState === 'submitting'" class="loading-dots">
+              Submitting Request<span>.</span><span>.</span><span>.</span>
+            </span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CONTACT & LOCATION
+     ============================================================ -->
+<section id="contact" class="contact" aria-labelledby="contact-heading">
+  <div class="container">
+    <div class="contact__grid">
+      <!-- Info Column -->
+      <div class="contact__info">
+        <p class="section-label reveal-hidden">FIND THE PALACE</p>
+        <h2 id="contact-heading" class="contact__heading reveal-hidden">
+          Visit Sitara Restaurant
+        </h2>
+        <div class="gold-divider gold-divider--left reveal-hidden"></div>
+
+        <div class="contact__details">
+          <div class="contact__detail reveal-hidden">
+            <span class="contact__detail-icon" aria-hidden="true">📍</span>
+            <div>
+              <strong>Address</strong>
+              <address>
+                {{ config.address }},<br>
+                {{ config.city }},<br>
+                {{ config.state }} – {{ config.pincode }}
+              </address>
+            </div>
+          </div>
+
+          <div class="contact__detail reveal-hidden">
+            <span class="contact__detail-icon" aria-hidden="true">📞</span>
+            <div>
+              <strong>Direct Phone</strong>
+              <a [href]="'tel:' + config.phone">{{ config.phone }}</a>
+            </div>
+          </div>
+
+          <div class="contact__detail reveal-hidden">
+            <span class="contact__detail-icon" aria-hidden="true">🕐</span>
+            <div>
+              <strong>Lunch Hours</strong>
+              <span>{{ config.lunchHours }}</span>
+            </div>
+          </div>
+
+          <div class="contact__detail reveal-hidden">
+            <span class="contact__detail-icon" aria-hidden="true">🌙</span>
+            <div>
+              <strong>Dinner Hours</strong>
+              <span>{{ config.dinnerHours }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact__actions reveal-hidden">
+          <a class="btn-primary" [href]="'tel:' + config.phone">
+            <span>☎ Call Concierge</span>
+          </a>
+          <a class="btn-outline" [href]="config.directionsUrl" target="_blank" rel="noopener">
+            <span>Get Directions</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Luxury Framed Map Column -->
+      <div class="contact__map-wrap reveal-hidden">
+        <iframe
+          title="Sitara Multi Cuisine Restaurant location on Google Maps"
+          src="https://maps.google.com/maps?q=Sitara+Multi+Cuisine+Restaurant,+Jawaharlal+Nehru+Rd,+Venkateswara+Nagar,+Rajamahendravaram,+Andhra+Pradesh+533103&t=&z=17&ie=UTF8&iwloc=B&output=embed"
+          width="100%"
+          height="420"
+          style="border:0;"
+          loading="lazy"
+          allowfullscreen
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+        <div class="map-valet-badge">
+          <span>🚗 Dedicated Valet Parking Available on Arrival</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- ============================================================
+     DISH MODAL
+     ============================================================ -->
+<div *ngIf="selectedDish" class="dish-modal-backdrop" (click)="closeModal()"
+     role="dialog" aria-modal="true" [attr.aria-label]="'Details for ' + selectedDish.name">
+  <div class="dish-modal" (click)="$event.stopPropagation()" tabindex="-1">
+    <button class="dish-modal__close" (click)="closeModal()" aria-label="Close dish details">✕</button>
+    <div class="dish-modal__img" *ngIf="selectedDish.image">
+      <img [src]="selectedDish.image" [alt]="selectedDish.name">
+    </div>
+    <div class="dish-modal__body">
+      <div class="dish-modal__category-tag">
+        {{ getDietaryBadge(selectedDish.dietary) }} · {{ selectedDish.category.replace('-', ' ').toUpperCase() }}
+      </div>
+      <h2 class="dish-modal__name">{{ selectedDish.name }}</h2>
+      <div class="gold-divider gold-divider--left"></div>
+      <p class="dish-modal__desc">{{ selectedDish.description }}</p>
+      <div class="dish-modal__tags" *ngIf="selectedDish.tags?.length">
+        <span *ngFor="let tag of selectedDish.tags" class="dish-modal__tag">{{ tag }}</span>
+      </div>
+      <div class="dish-modal__spice" *ngIf="selectedDish.spiceLevel">
+        Spice level: {{ getSpiceStars(selectedDish.spiceLevel) }}
+      </div>
+      
+      <div class="dish-modal__actions">
+        <a class="btn-primary" href="#reservation" (click)="closeModal(); scrollTo('reservation'); $event.preventDefault()">
+          Reserve Table for this Dish ✦
+        </a>
+        <a class="btn-outline" [href]="'tel:' + config.phone">
+          Call to Inquire
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     LIGHTBOX
+     ============================================================ -->
+<div *ngIf="lightboxOpen" class="lightbox" role="dialog" aria-modal="true"
+     aria-label="Image gallery lightbox">
+  <button class="lightbox__close" (click)="closeLightbox()" aria-label="Close lightbox">✕</button>
+  <button class="lightbox__prev" (click)="lightboxPrev()" aria-label="Previous image">‹</button>
+  <button class="lightbox__next" (click)="lightboxNext()" aria-label="Next image">›</button>
+
+  <div class="lightbox__content">
+    <img [src]="galleryImages[lightboxIndex].src"
+         [alt]="galleryImages[lightboxIndex].alt"
+         class="lightbox__img">
+    <p class="lightbox__caption">{{ galleryImages[lightboxIndex].label }}</p>
+  </div>
+  <div class="lightbox__backdrop" (click)="closeLightbox()"></div>
+</div>
+
+<!-- Back to top -->
+<button class="back-to-top" *ngIf="backToTopVisible" (click)="scrollToTop()"
+        aria-label="Back to top">↑</button>

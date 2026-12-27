@@ -1,0 +1,46 @@
+<div class="gallery-page">
+  <div class="gallery-page__header">
+    <div class="header-bg">
+      <img src="assets/sitara/exterior/exterior.jpg" alt="" aria-hidden="true">
+      <div class="header-overlay"></div>
+    </div>
+    <div class="header-content">
+      <a class="back-link" (click)="router.navigateByUrl('/'); $event.preventDefault()" href="/">← Back</a>
+      <p class="section-label">VISUAL STORY</p>
+      <h1>The Sitara Gallery</h1>
+      <div class="gold-divider"></div>
+    </div>
+  </div>
+
+  <div class="gallery-controls container">
+    <div class="gallery-filters" role="group" aria-label="Filter gallery">
+      <button *ngFor="let cat of categories"
+              class="filter-btn" [class.filter-btn--active]="activeCategory === cat.id"
+              (click)="activeCategory = cat.id">{{ cat.label }}</button>
+    </div>
+  </div>
+
+  <div class="gallery-grid container">
+    <button *ngFor="let img of filteredImages; let i = index"
+            class="gallery-item"
+            (click)="openLightbox(i)"
+            [attr.aria-label]="'Open ' + img.label"
+            type="button">
+      <img [src]="img.src" [alt]="img.alt" loading="lazy">
+      <div class="gallery-item__overlay">
+        <span>{{ img.label }}</span>
+      </div>
+    </button>
+  </div>
+
+  <div *ngIf="lightboxOpen" class="lightbox" role="dialog" aria-modal="true">
+    <div class="lightbox__bg" (click)="closeLightbox()"></div>
+    <button class="lightbox__close" (click)="closeLightbox()" aria-label="Close">✕</button>
+    <button class="lightbox__prev" (click)="prev()" aria-label="Previous">‹</button>
+    <button class="lightbox__next" (click)="next()" aria-label="Next">›</button>
+    <div class="lightbox__content">
+      <img [src]="filteredImages[lightboxIndex].src" [alt]="filteredImages[lightboxIndex].alt">
+      <p class="lightbox__caption">{{ filteredImages[lightboxIndex].label }}</p>
+    </div>
+  </div>
+</div>

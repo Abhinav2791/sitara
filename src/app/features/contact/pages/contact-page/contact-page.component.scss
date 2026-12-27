@@ -1,0 +1,498 @@
+@use '../../../../../styles/tokens' as *;
+@use '../../../../../styles/mixins' as *;
+
+.contact-page {
+  background: $espresso;
+  min-height: 100vh;
+  color: $ivory;
+}
+
+// Header
+.contact-page__header {
+  position: relative;
+  height: 42vh;
+  min-height: 320px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+  padding-top: 70px;
+
+  .header-bg {
+    position: absolute;
+    inset: 0;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.38) saturate(1.1);
+      transform: scale(1.03);
+    }
+
+    .header-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(13, 10, 8, 0.45) 0%,
+        rgba(13, 10, 8, 0.75) 70%,
+        rgba(13, 10, 8, 1) 100%
+      );
+    }
+  }
+
+  .header-content {
+    position: relative;
+    z-index: 2;
+    max-width: 720px;
+    padding: 0 1.5rem;
+
+    .sub-label {
+      display: inline-block;
+      font-size: 0.85rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: $gold-primary;
+      margin-bottom: 0.75rem;
+      font-weight: 600;
+    }
+
+    .page-title {
+      font-family: $font-serif;
+      font-size: clamp(2rem, 4.5vw, 3.25rem);
+      font-weight: 700;
+      color: $ivory;
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, $ivory 30%, $gold-light 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .page-desc {
+      font-size: 1.05rem;
+      line-height: 1.6;
+      color: rgba(245, 240, 235, 0.8);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+  }
+}
+
+// Body
+.contact-page__body {
+  padding: 3rem 1.5rem 6rem;
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+}
+
+// Quick Info Cards
+.quick-contact-cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  margin-bottom: 3.5rem;
+
+  @media (min-width: 768px) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .card {
+    background: rgba(26, 20, 16, 0.7);
+    border: 1px solid rgba(212, 175, 55, 0.22);
+    border-radius: 14px;
+    padding: 1.75rem;
+    backdrop-filter: blur(10px);
+    transition: transform 0.3s ease, border-color 0.3s ease;
+    display: flex;
+    flex-direction: column;
+
+    &:hover {
+      transform: translateY(-4px);
+      border-color: rgba(212, 175, 55, 0.5);
+    }
+
+    &__icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 10px;
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: $gold-primary;
+      margin-bottom: 1.25rem;
+    }
+
+    &__details {
+      h3 {
+        font-family: $font-serif;
+        font-size: 1.25rem;
+        margin-bottom: 0.5rem;
+        color: $ivory;
+      }
+
+      p {
+        font-size: 0.92rem;
+        color: rgba(245, 240, 235, 0.7);
+        line-height: 1.5;
+        margin-bottom: 0.35rem;
+      }
+
+      .card-action {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        color: $gold-primary;
+        font-size: 0.9rem;
+        font-weight: 600;
+        margin-top: 0.75rem;
+        text-decoration: none;
+        transition: color 0.2s;
+
+        &:hover {
+          color: $gold-light;
+        }
+      }
+
+      .phone-link {
+        display: inline-block;
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: $gold-light;
+        text-decoration: none;
+        margin: 0.5rem 0;
+        transition: color 0.2s;
+
+        &:hover {
+          color: #ffffff;
+        }
+      }
+
+      .badge {
+        display: inline-block;
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: #81c784;
+        background: rgba(76, 175, 80, 0.15);
+        border: 1px solid rgba(76, 175, 80, 0.3);
+        padding: 0.2rem 0.6rem;
+        border-radius: 4px;
+        margin-left: 0.5rem;
+      }
+
+      .hours-item {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.9rem;
+        margin-bottom: 0.35rem;
+
+        .label {
+          color: rgba(245, 240, 235, 0.85);
+          font-weight: 500;
+        }
+
+        .val {
+          color: $gold-light;
+          font-weight: 600;
+        }
+      }
+
+      .sub-note {
+        display: inline-block;
+        margin-top: 0.5rem;
+        font-size: 0.8rem;
+        color: $gold-primary;
+        font-weight: 600;
+      }
+    }
+  }
+}
+
+// Contact Split
+.contact-split {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+
+  @media (min-width: 992px) {
+    grid-template-columns: 1.2fr 1fr;
+    gap: 3rem;
+  }
+}
+
+// Form
+.contact-form-wrapper {
+  background: rgba(26, 20, 16, 0.75);
+  border: 1px solid rgba(212, 175, 55, 0.25);
+  border-radius: 16px;
+  padding: 2.5rem;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(12px);
+
+  @media (max-width: 600px) {
+    padding: 1.5rem;
+  }
+
+  .section-title-wrap {
+    margin-bottom: 1.75rem;
+
+    .gold-subtitle {
+      font-size: 0.8rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: $gold-primary;
+      font-weight: 600;
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+
+    h2 {
+      font-family: $font-serif;
+      font-size: 2rem;
+      color: $ivory;
+      margin-bottom: 0.5rem;
+    }
+
+    p {
+      color: rgba(245, 240, 235, 0.7);
+      font-size: 0.95rem;
+    }
+  }
+
+  .success-banner {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    background: rgba(46, 125, 50, 0.2);
+    border: 1px solid rgba(76, 175, 80, 0.4);
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 1.5rem;
+
+    .banner-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #4caf50;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      flex-shrink: 0;
+    }
+
+    h4 {
+      margin: 0 0 0.25rem 0;
+      color: #a5d6a7;
+    }
+
+    p {
+      margin: 0;
+      color: rgba(232, 245, 233, 0.9);
+      font-size: 0.9rem;
+    }
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    margin-bottom: 1.25rem;
+
+    @media (min-width: 600px) {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    margin-bottom: 1.25rem;
+
+    label {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: rgba(245, 240, 235, 0.85);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      background: rgba(18, 14, 11, 0.7);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      border-radius: 8px;
+      padding: 0.85rem 1.1rem;
+      color: $ivory;
+      font-size: 0.95rem;
+      font-family: inherit;
+      outline: none;
+      transition: all 0.25s ease;
+
+      &::placeholder {
+        color: rgba(245, 240, 235, 0.35);
+      }
+
+      &:focus {
+        border-color: $gold-primary;
+        box-shadow: 0 0 15px rgba(212, 175, 55, 0.25);
+        background: rgba(25, 20, 16, 0.9);
+      }
+    }
+
+    .select-wrapper {
+      position: relative;
+
+      select {
+        cursor: pointer;
+        appearance: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23D4AF37' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 1rem center;
+        padding-right: 2.5rem;
+
+        option {
+          background: #1a1410;
+          color: $ivory;
+        }
+      }
+    }
+
+    textarea {
+      resize: vertical;
+    }
+
+    .err-text {
+      color: #ff6b6b;
+      font-size: 0.78rem;
+    }
+
+    &.has-error input,
+    &.has-error textarea {
+      border-color: #ff5252;
+    }
+  }
+
+  .submit-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    background: linear-gradient(135deg, $gold-primary 0%, #b89326 100%);
+    color: #0d0a08;
+    border: none;
+    font-size: 1rem;
+    font-weight: 700;
+    padding: 0.95rem 2rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 20px rgba(212, 175, 55, 0.3);
+
+    &:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(212, 175, 55, 0.45);
+      background: linear-gradient(135deg, $gold-light 0%, $gold-primary 100%);
+    }
+
+    &:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+  }
+}
+
+// Map Card
+.contact-map-wrapper {
+  .map-card {
+    background: rgba(26, 20, 16, 0.7);
+    border: 1px solid rgba(212, 175, 55, 0.22);
+    border-radius: 16px;
+    overflow: hidden;
+    backdrop-filter: blur(12px);
+
+    &__header {
+      padding: 1.5rem;
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+
+      .badge-icon {
+        font-size: 1.75rem;
+      }
+
+      h3 {
+        font-family: $font-serif;
+        font-size: 1.25rem;
+        margin: 0 0 0.25rem 0;
+        color: $ivory;
+      }
+
+      p {
+        margin: 0;
+        color: rgba(245, 240, 235, 0.7);
+        font-size: 0.88rem;
+      }
+    }
+
+    .map-frame {
+      width: 100%;
+      height: 320px;
+      filter: saturate(0.85) contrast(1.1);
+
+      iframe {
+        display: block;
+      }
+    }
+
+    &__footer {
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+
+      .parking-feature {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        color: $gold-light;
+        font-size: 0.9rem;
+        font-weight: 500;
+
+        svg {
+          flex-shrink: 0;
+        }
+      }
+
+      .directions-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.6rem;
+        width: 100%;
+        padding: 0.85rem 1.25rem;
+        background: rgba(212, 175, 55, 0.15);
+        border: 1px solid rgba(212, 175, 55, 0.35);
+        border-radius: 8px;
+        color: $ivory;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.95rem;
+        transition: all 0.3s;
+
+        &:hover {
+          background: rgba(212, 175, 55, 0.25);
+          border-color: $gold-primary;
+          color: $gold-light;
+        }
+      }
+    }
+  }
+}

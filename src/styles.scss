@@ -1,0 +1,776 @@
+// ============================================================
+// SITARA GLOBAL LUXURY STYLES
+// ============================================================
+@use 'styles/tokens' as *;
+@use 'styles/mixins' as *;
+@use 'styles/animations';
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  background-color: $obsidian;
+}
+
+body {
+  font-family: $font-sans;
+  font-variant-numeric: lining-nums tabular-nums;
+  background-color: $obsidian;
+  color: $ivory;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  line-height: 1.6;
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba($gold, 0.05) 0%, transparent 60%),
+    radial-gradient(circle at 10% 30%, rgba($gold-deep, 0.03) 0%, transparent 40%),
+    radial-gradient(circle at 90% 70%, rgba($gold, 0.03) 0%, transparent 40%);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color $transition-fast;
+}
+
+button, input, select, textarea, optgroup, option {
+  font-family: $font-sans;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: $font-serif;
+}
+
+ul, ol { list-style: none; }
+
+// Focus styles
+:focus-visible {
+  outline: 2px solid $gold;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+// Selection
+::selection {
+  background-color: rgba($gold, 0.35);
+  color: #FFFFFF;
+}
+
+// Scrollbar
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: $obsidian; }
+::-webkit-scrollbar-thumb { 
+  background: linear-gradient(180deg, $gold 0%, $gold-deep 100%); 
+  border-radius: 3px; 
+}
+
+// Section base
+section {
+  position: relative;
+  overflow: hidden;
+}
+
+// Gold divider
+.gold-divider {
+  width: 72px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, $gold, transparent);
+  margin: 1.25rem auto;
+  border-radius: 2px;
+  box-shadow: 0 0 10px rgba($gold, 0.4);
+}
+
+.gold-divider--left {
+  margin-left: 0;
+  background: linear-gradient(90deg, $gold 0%, rgba($gold, 0.2) 80%, transparent 100%);
+}
+
+// Section label
+.section-label {
+  font-family: $font-sans;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: $gold-bright;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+
+  &::before, &::after {
+    content: '✦';
+    font-size: 0.65rem;
+    color: $gold;
+    opacity: 0.8;
+  }
+}
+
+.section-label--no-star {
+  &::before, &::after { display: none; }
+}
+
+// Container
+.container {
+  @include container;
+}
+
+// Buttons
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 15px 36px;
+  background: linear-gradient(135deg, #FFF0C2 0%, $gold-bright 20%, $gold 60%, #AA8128 100%);
+  color: #0B0806;
+  font-family: $font-sans;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  border-radius: 2px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5), 0 0 20px rgba($gold, 0.25);
+  transition: all $transition-base;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    transform: translateX(-100%);
+    transition: transform 0.6s ease;
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6), 0 0 35px rgba($gold, 0.45);
+    filter: brightness(1.05);
+
+    &::before {
+      transform: translateX(100%);
+    }
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 14px 34px;
+  background: rgba(25, 20, 16, 0.5);
+  backdrop-filter: blur(12px);
+  color: $ivory;
+  font-family: $font-sans;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  border-radius: 2px;
+  border: 1px solid rgba($gold, 0.35);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  transition: all $transition-base;
+
+  &:hover {
+    background: rgba($gold, 0.12);
+    border-color: $gold;
+    color: $gold-bright;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.4), 0 0 20px rgba($gold, 0.2);
+    transform: translateY(-2px);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+// Scroll progress bar
+#scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, $gold-deep, $gold, $gold-bright, #FFFFFF);
+  z-index: 10001;
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform 0.1s linear;
+  box-shadow: 0 0 12px rgba($gold-bright, 0.8);
+}
+
+// ============================================================
+// LUXURY EDITORIAL DAY PALACE THEME — [data-theme='light']
+// Inspired by Aman / Taj / Four Seasons light editorial websites
+// ============================================================
+html[data-theme='light'] {
+  background-color: #FCFBF8;
+  color: #1A1410;
+
+  body {
+    background-color: #FCFBF8;
+    color: #261E18;
+    background-image: none;
+  }
+
+  .section-label {
+    color: #9A7020 !important;
+    &::before, &::after { color: #B88B30 !important; }
+  }
+
+  .gold-divider {
+    background: linear-gradient(90deg, transparent, #B88B30, transparent) !important;
+    box-shadow: none !important;
+  }
+
+  .gold-divider--left {
+    background: linear-gradient(90deg, #B88B30 0%, rgba(184, 139, 48, 0.2) 80%, transparent 100%) !important;
+  }
+
+  .btn-outline {
+    background: transparent !important;
+    color: #1A1410 !important;
+    border: 1px solid rgba(26, 20, 16, 0.28) !important;
+    box-shadow: none !important;
+
+    &:hover {
+      background: #1A1410 !important;
+      border-color: #1A1410 !important;
+      color: #FCFBF8 !important;
+    }
+  }
+
+  // ── NAVBAR: Seamless dark-glass over Hero, crisp solid alabaster on scroll ──
+  .luxury-header {
+    background: linear-gradient(180deg, rgba(16, 12, 9, 0.72) 0%, rgba(16, 12, 9, 0.25) 75%, transparent 100%) !important;
+    border-bottom: 1px solid transparent !important;
+    box-shadow: none !important;
+
+    .brand-name {
+      background: linear-gradient(135deg, #FFFFFF 25%, #F6E7C4 85%, #D4AF37 100%) !important;
+      -webkit-background-clip: text !important;
+      -webkit-text-fill-color: transparent !important;
+      background-clip: text !important;
+    }
+    .brand-subtitle { color: rgba(255, 255, 255, 0.8) !important; }
+    .nav-link {
+      color: rgba(255, 255, 255, 0.92) !important;
+      &:hover, &.active { color: #FBE599 !important; }
+    }
+    .luxury-theme-toggle {
+      background: rgba(255, 255, 255, 0.14) !important;
+      border-color: rgba(255, 255, 255, 0.35) !important;
+      .theme-text-tag { color: #FFFFFF !important; }
+    }
+    .nav-phone {
+      background: rgba(255, 255, 255, 0.12) !important;
+      border-color: rgba(255, 255, 255, 0.3) !important;
+      color: #FFFFFF !important;
+      svg { color: #FBE599 !important; }
+    }
+    .nav-toggle .bar { background: #FFFFFF !important; }
+
+    &.is-scrolled {
+      background: rgba(252, 251, 248, 0.97) !important;
+      backdrop-filter: blur(18px) !important;
+      -webkit-backdrop-filter: blur(18px) !important;
+      border-bottom: 1px solid rgba(26, 20, 16, 0.08) !important;
+      box-shadow: 0 6px 24px rgba(26, 20, 16, 0.06) !important;
+
+      .brand-crest {
+        background: #F4EFE6 !important;
+        border-color: rgba(154, 112, 32, 0.35) !important;
+        color: #9A7020 !important;
+      }
+
+      .brand-name {
+        background: linear-gradient(135deg, #1A1410 30%, #7A5816 100%) !important;
+        -webkit-background-clip: text !important;
+        -webkit-text-fill-color: transparent !important;
+        background-clip: text !important;
+      }
+
+      .brand-subtitle { color: #66584C !important; }
+
+      .nav-list {
+        background: transparent !important;
+        border-color: transparent !important;
+        box-shadow: none !important;
+      }
+
+      .nav-link {
+        color: #2A211A !important;
+        font-weight: 500 !important;
+
+        &:hover, &.active { color: #9A7020 !important; }
+        &::after { background: linear-gradient(90deg, transparent, #9A7020, transparent) !important; }
+      }
+
+      .luxury-theme-toggle {
+        background: #F3ECE1 !important;
+        border-color: rgba(26, 20, 16, 0.14) !important;
+        .theme-text-tag { color: #1A1410 !important; }
+        &:hover { border-color: #9A7020 !important; }
+      }
+
+      .nav-phone {
+        color: #1A1410 !important;
+        border-color: rgba(26, 20, 16, 0.14) !important;
+        background: #FFFFFF !important;
+        svg { color: #9A7020 !important; }
+        &:hover { border-color: #9A7020 !important; }
+      }
+
+      .nav-toggle {
+        background: #F3ECE1 !important;
+        border-color: rgba(26, 20, 16, 0.14) !important;
+        .bar { background: #1A1410 !important; }
+      }
+    }
+  }
+
+  // ── MOBILE DRAWER ──
+  .mobile-drawer {
+    background: #FCFBF8 !important;
+    color: #1A1410 !important;
+    border-left: 1px solid rgba(26, 20, 16, 0.1) !important;
+
+    .drawer-title { color: #1A1410 !important; }
+    .drawer-tagline { color: #6B5D50 !important; }
+    .drawer-close { color: #1A1410 !important; border-color: rgba(26, 20, 16, 0.15) !important; }
+
+    .drawer-link {
+      color: #2A211A !important;
+      border-bottom-color: rgba(26, 20, 16, 0.08) !important;
+      &:hover, &.active { color: #9A7020 !important; background: #F3ECE1 !important; }
+    }
+
+    .drawer-actions {
+      background: #F3ECE1 !important;
+      border-top-color: rgba(26, 20, 16, 0.08) !important;
+    }
+
+    .drawer-theme-toggle,
+    .drawer-btn-call {
+      background: #FFFFFF !important;
+      color: #1A1410 !important;
+      border-color: rgba(26, 20, 16, 0.14) !important;
+    }
+
+    .drawer-hours { color: #5E5246 !important; }
+  }
+
+  // ── HERO: Keep photography RICH & DRAMATIC (signature luxury look) ──
+  .hero {
+    // Only refine the floating quick-booking card to clean alabaster glass
+    .hero-booking-bar {
+      background: rgba(255, 253, 249, 0.96) !important;
+      border: 1px solid rgba(255, 255, 255, 0.65) !important;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28) !important;
+
+      .booking-bar-tag { color: #9A7020 !important; }
+      .booking-bar-hours { color: #5E5246 !important; }
+      .booking-bar-field label { color: #261E18 !important; }
+
+      .booking-input {
+        background: #F6F2EC !important;
+        color: #1A1410 !important;
+        border: 1px solid rgba(26, 20, 16, 0.12) !important;
+      }
+
+      .booking-trust-strip {
+        color: #4D4035 !important;
+        border-top-color: rgba(26, 20, 16, 0.08) !important;
+        strong, .trust-star { color: #9A7020 !important; }
+      }
+    }
+  }
+
+  // ── HIGHLIGHTS RIBBON ──
+  .hero-highlights {
+    background: #FFFFFF !important;
+    border-top: 1px solid rgba(26, 20, 16, 0.06) !important;
+    border-bottom: 1px solid rgba(26, 20, 16, 0.06) !important;
+
+    .highlight-item {
+      background: #FCFBF8 !important;
+      border: 1px solid rgba(26, 20, 16, 0.07) !important;
+      box-shadow: none !important;
+
+      &:hover {
+        background: #FFFFFF !important;
+        border-color: rgba(154, 112, 32, 0.35) !important;
+        box-shadow: 0 10px 28px rgba(26, 20, 16, 0.06) !important;
+      }
+
+      .highlight-item__icon-wrap {
+        background: #F3ECE1 !important;
+        color: #9A7020 !important;
+        border-color: transparent !important;
+      }
+
+      h4 { color: #1A1410 !important; }
+      p  { color: #5E5246 !important; }
+    }
+  }
+
+  // ── STORY SECTION (Alabaster #FCFBF8) ──
+  .story {
+    background: #FCFBF8 !important;
+
+    .story__bg-glow { opacity: 0.25 !important; }
+    .story__heading { color: #1A1410 !important; }
+    .story__body { color: #4A3E34 !important; }
+
+    .pillar-card {
+      background: #FFFFFF !important;
+      border: 1px solid rgba(26, 20, 16, 0.07) !important;
+      box-shadow: 0 8px 24px rgba(26, 20, 16, 0.04) !important;
+
+      h5 { color: #1A1410 !important; }
+      p  { color: #5E5246 !important; }
+    }
+
+    .story__details {
+      border-top-color: rgba(26, 20, 16, 0.1) !important;
+      strong { color: #1A1410 !important; }
+      span   { color: #5E5246 !important; }
+    }
+  }
+
+  // ── SIGNATURE DISHES (Warm Linen #F3ECE1) ──
+  .signature {
+    background: #F3ECE1 !important;
+
+    .signature__heading { color: #1A1410 !important; }
+    .signature__subtext { color: #574A3E !important; }
+
+    .filter-chip {
+      background: #FFFFFF !important;
+      color: #2A211A !important;
+      border: 1px solid rgba(26, 20, 16, 0.1) !important;
+
+      &.active {
+        background: #1A1410 !important;
+        color: #FCFBF8 !important;
+        border-color: #1A1410 !important;
+      }
+    }
+
+    .dish-card {
+      background: #FFFFFF !important;
+      border: 1px solid rgba(26, 20, 16, 0.06) !important;
+      box-shadow: 0 10px 30px rgba(26, 20, 16, 0.05) !important;
+
+      &:hover {
+        box-shadow: 0 18px 44px rgba(26, 20, 16, 0.1) !important;
+      }
+
+      .dish-card__title, h3, h4 { color: #1A1410 !important; }
+      .dish-card__desc, p { color: #5E5246 !important; }
+    }
+  }
+
+  // ── EXPERIENCE / AMBIENCE SPACES (Alabaster #FCFBF8) ──
+  .experience {
+    background: #FCFBF8 !important;
+
+    .experience__heading { color: #1A1410 !important; }
+    .experience__subtext { color: #574A3E !important; }
+
+    .space-tab {
+      background: #FFFFFF !important;
+      color: #2A211A !important;
+      border: 1px solid rgba(26, 20, 16, 0.1) !important;
+
+      &.active {
+        background: #1A1410 !important;
+        color: #FCFBF8 !important;
+        border-color: #1A1410 !important;
+      }
+    }
+
+    .space-showcase,
+    .space-info-card,
+    .space-detail-card {
+      background: #FFFFFF !important;
+      border: 1px solid rgba(26, 20, 16, 0.07) !important;
+      box-shadow: 0 14px 36px rgba(26, 20, 16, 0.06) !important;
+
+      h3, h4, .meta-value { color: #1A1410 !important; }
+      p, .meta-label { color: #5E5246 !important; }
+    }
+  }
+
+  // ── REVIEWS & RATINGS (Warm Linen #F3ECE1) ──
+  .reviews {
+    background: #F3ECE1 !important;
+
+    .reviews__heading { color: #1A1410 !important; }
+    .reviews__disclaimer { color: #5E5246 !important; }
+
+    .rating-metric-card {
+      background: #FFFFFF !important;
+      border: 1px solid rgba(26, 20, 16, 0.06) !important;
+      box-shadow: 0 10px 28px rgba(26, 20, 16, 0.05) !important;
+
+      .metric-google-badge { color: #1A1410 !important; }
+      .metric-badge {
+        color: #8A6518 !important;
+        background: #F5EFE4 !important;
+        border-color: transparent !important;
+      }
+      .metric-stars { color: #C28F1E !important; }
+      .metric-score { color: #1A1410 !important; filter: none !important; }
+      .metric-title { color: #1A1410 !important; }
+      .metric-sub { color: #66584C !important; }
+    }
+
+    .patron-card {
+      background: #FFFFFF !important;
+      border: 1px solid rgba(26, 20, 16, 0.06) !important;
+      box-shadow: 0 8px 24px rgba(26, 20, 16, 0.04) !important;
+
+      &:hover {
+        background: #FFFFFF !important;
+        border-color: rgba(154, 112, 32, 0.35) !important;
+        box-shadow: 0 16px 38px rgba(26, 20, 16, 0.09) !important;
+      }
+
+      .patron-name { color: #1A1410 !important; }
+      .patron-role { color: #9A7020 !important; }
+      .patron-comment { color: #3D3127 !important; }
+      .patron-verified-strip {
+        border-top-color: rgba(26, 20, 16, 0.08) !important;
+        color: #5E5246 !important;
+      }
+    }
+  }
+
+  // ── RESERVATION SUITE (Alabaster #FCFBF8) ──
+  .reservation {
+    background: #FCFBF8 !important;
+
+    .reservation__bg-overlay { background: none !important; }
+    .reservation__heading { color: #1A1410 !important; }
+    .reservation__subtext { color: #574A3E !important; }
+
+    .vip-pass-card {
+      background: linear-gradient(145deg, #1F1711 0%, #140F0B 100%) !important; // Keep VIP pass as a dramatic obsidian-gold collector's card!
+      border: 1px solid rgba($gold, 0.4) !important;
+      box-shadow: 0 24px 55px rgba(26, 20, 16, 0.22) !important;
+    }
+
+    .pass-guarantee-note { color: #574A3E !important; }
+
+    .luxury-res-form {
+      background: #FFFFFF !important;
+      border: 1px solid rgba(26, 20, 16, 0.08) !important;
+      box-shadow: 0 18px 48px rgba(26, 20, 16, 0.06) !important;
+
+      .pill-group-label,
+      .res-form__label { color: #261E18 !important; }
+
+      .select-pill {
+        background: #F6F2EC !important;
+        color: #2A211A !important;
+        border: 1px solid rgba(26, 20, 16, 0.1) !important;
+
+        &.active {
+          background: #1A1410 !important;
+          color: #FCFBF8 !important;
+          border-color: #1A1410 !important;
+        }
+      }
+
+      .res-form__input {
+        background: #FAF8F4 !important;
+        border: 1px solid rgba(26, 20, 16, 0.14) !important;
+        color: #1A1410 !important;
+
+        &:focus {
+          border-color: #9A7020 !important;
+          background: #FFFFFF !important;
+        }
+
+        &::placeholder { color: #8A7D70 !important; }
+      }
+    }
+  }
+
+  // ── CONTACT SECTION (Warm Linen #F3ECE1) ──
+  .contact {
+    background: #F3ECE1 !important;
+
+    .contact__heading { color: #1A1410 !important; }
+    .contact__detail strong { color: #1A1410 !important; }
+    .contact__detail address,
+    .contact__detail a,
+    .contact__detail span { color: #4A3E34 !important; }
+
+    .contact__map-wrap {
+      border: 1px solid rgba(26, 20, 16, 0.1) !important;
+      box-shadow: 0 16px 40px rgba(26, 20, 16, 0.1) !important;
+
+      .map-valet-badge {
+        background: #FFFFFF !important;
+        color: #1A1410 !important;
+        border-top: 1px solid rgba(26, 20, 16, 0.08) !important;
+      }
+    }
+  }
+
+  // ── SUBPAGES (STORY / MENU / DISHES / AMBIENCE / GALLERY / CONTACT / RESERVATIONS) ──
+  .story-page,
+  .dishes-page,
+  .ambience-page,
+  .menu-page,
+  .gallery-page,
+  .contact-page,
+  .reservation-page {
+    background: #FCFBF8 !important;
+    color: #1A1410 !important;
+
+    .pillars-band {
+      background: #F3ECE1 !important;
+      border-color: rgba(26, 20, 16, 0.08) !important;
+    }
+
+    h2, h3, h4 { color: #1A1410 !important; }
+    .story-copy p, .band-header p, .space-desc { color: #4A3E34 !important; }
+
+    .pillar-box,
+    .timeline-card,
+    .sig-card,
+    .space-showcase {
+      background: #FFFFFF !important;
+      border: 1px solid rgba(26, 20, 16, 0.08) !important;
+      box-shadow: 0 10px 28px rgba(26, 20, 16, 0.06) !important;
+
+      h3, h2 { color: #1A1410 !important; }
+      p { color: #574A3E !important; }
+    }
+
+    .timeline-year, .space-capacity, .space-highlights li { color: #9A7020 !important; }
+    .space-subtitle { color: #6B5D50 !important; }
+
+    .filter-btn, .space-tab-btn {
+      background: #FFFFFF !important;
+      color: #2A211A !important;
+      border-color: rgba(26, 20, 16, 0.14) !important;
+
+      &.active {
+        background: #1A1410 !important;
+        color: #FCFBF8 !important;
+        border-color: #1A1410 !important;
+      }
+    }
+
+    .tag-pill {
+      background: #F3ECE1 !important;
+      color: #7D5B14 !important;
+      border-color: transparent !important;
+    }
+
+    .menu-page__header,
+    .gallery-page__header,
+    .contact-page__header,
+    .reservation-page__header {
+      h1, .menu-page__title, .page-title { color: #FFFFFF !important; -webkit-text-fill-color: #FFFFFF !important; }
+      p, .menu-page__subtitle, .page-desc { color: rgba(255, 255, 255, 0.85) !important; }
+    }
+
+    .menu-controls {
+      background: rgba(252, 251, 248, 0.96) !important;
+      border-bottom: 1px solid rgba(26, 20, 16, 0.08) !important;
+    }
+
+    .menu-search {
+      background: #FFFFFF !important;
+      border: 1px solid rgba(26, 20, 16, 0.14) !important;
+    }
+
+    .menu-search__input {
+      color: #1A1410 !important;
+      &::placeholder { color: #8A7D70 !important; }
+    }
+
+    .menu-dietary-toggle {
+      background: #F3ECE1 !important;
+      border-color: rgba(26, 20, 16, 0.1) !important;
+      .dietary-toggle-btn { color: #3D3127 !important; }
+    }
+
+    .menu-filter-btn {
+      color: #2A211A !important;
+      border: 1px solid rgba(26, 20, 16, 0.12) !important;
+      background: #FFFFFF !important;
+
+      &--active {
+        background: #1A1410 !important;
+        color: #FCFBF8 !important;
+        border-color: #1A1410 !important;
+      }
+    }
+
+    .menu-card,
+    .contact-form-wrapper,
+    .map-card,
+    .info-card,
+    .reservation-card {
+      background: #FFFFFF !important;
+      border: 1px solid rgba(26, 20, 16, 0.07) !important;
+      box-shadow: 0 10px 28px rgba(26, 20, 16, 0.05) !important;
+
+      h2, h3, h4 { color: #1A1410 !important; -webkit-text-fill-color: #1A1410 !important; }
+      p { color: #574A3E !important; }
+
+      input, select, textarea {
+        background: #FAF8F4 !important;
+        color: #1A1410 !important;
+        border: 1px solid rgba(26, 20, 16, 0.14) !important;
+      }
+
+      label { color: #261E18 !important; }
+    }
+  }
+
+  // ── DISH MODAL ──
+  .dish-modal {
+    background: #FFFFFF !important;
+    border: 1px solid rgba(26, 20, 16, 0.1) !important;
+    color: #1A1410 !important;
+
+    .dish-modal__name { color: #1A1410 !important; }
+    .dish-modal__desc { color: #574A3E !important; }
+    .dish-modal__close { color: #1A1410 !important; background: rgba(26, 20, 16, 0.08) !important; }
+  }
+
+  // ── FOOTER ──
+  .footer {
+    background: #1A1410 !important;
+    color: $ivory !important;
+  }
+}
+

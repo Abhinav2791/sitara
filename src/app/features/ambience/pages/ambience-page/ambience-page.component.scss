@@ -1,0 +1,225 @@
+@use '../../../../../styles/tokens' as *;
+@use '../../../../../styles/mixins' as *;
+
+.ambience-page {
+  background: $obsidian;
+  color: $ivory;
+  min-height: 100vh;
+}
+
+.page-hero {
+  position: relative;
+  min-height: 50vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 130px 0 60px;
+  overflow: hidden;
+
+  &__bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.55);
+    transition: opacity 0.5s ease;
+  }
+
+  &__overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(8, 6, 5, 0.72) 0%, rgba(8, 6, 5, 0.55) 60%, $obsidian 100%);
+  }
+
+  &__content {
+    position: relative;
+    z-index: 2;
+    max-width: 760px;
+  }
+
+  &__title {
+    font-family: $font-serif;
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    font-weight: 400;
+    color: $ivory;
+    margin-bottom: 0.75rem;
+  }
+
+  &__sub {
+    font-family: $font-sans;
+    font-size: 1rem;
+    color: rgba($ivory, 0.82);
+    line-height: 1.7;
+  }
+}
+
+.ambience-section {
+  padding: 4rem 0 6rem;
+}
+
+.space-tabs {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 2.75rem;
+}
+
+.space-tab-btn {
+  font-family: $font-sans;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.65rem 1.35rem;
+  border-radius: 999px;
+  border: 1px solid rgba($gold, 0.25);
+  color: rgba($ivory, 0.82);
+  background: rgba(20, 15, 11, 0.72);
+  transition: all 0.25s ease;
+
+  &:hover { border-color: $gold; color: $gold-bright; }
+
+  &.active {
+    background: linear-gradient(135deg, $gold-bright, $gold);
+    color: #0B0806;
+    border-color: $gold;
+  }
+}
+
+.space-showcase {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 2.5rem;
+  align-items: center;
+  background: rgba(20, 15, 11, 0.78);
+  border: 1px solid rgba($gold, 0.22);
+  border-radius: 10px;
+  padding: 1.75rem;
+  margin-bottom: 2.5rem;
+
+  @include respond-below(lg) {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+}
+
+.space-img {
+  width: 100%;
+  height: 360px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.space-info {
+  padding: 0.5rem;
+
+  .space-capacity {
+    display: inline-block;
+    font-family: $font-sans;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: $gold-bright;
+    margin-bottom: 0.5rem;
+  }
+
+  h2 {
+    font-family: $font-serif;
+    font-size: clamp(1.9rem, 3vw, 2.6rem);
+    font-weight: 400;
+    color: $ivory;
+    margin-bottom: 0.35rem;
+  }
+
+  .space-subtitle {
+    font-family: $font-sans;
+    font-size: 0.9rem;
+    color: $gold-pale;
+  }
+
+  .space-desc {
+    font-family: $font-sans;
+    font-size: 0.95rem;
+    color: rgba($ivory, 0.8);
+    line-height: 1.7;
+    margin-bottom: 1.25rem;
+  }
+}
+
+.space-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem 1.25rem;
+  margin-bottom: 1.75rem;
+
+  li {
+    font-family: $font-sans;
+    font-size: 0.82rem;
+    color: $gold-light;
+    font-weight: 500;
+  }
+}
+
+.space-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+}
+
+.spaces-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+
+  @include respond-below(lg) { grid-template-columns: repeat(2, 1fr); }
+  @include respond-below(sm) { grid-template-columns: 1fr; }
+}
+
+.mini-space-card {
+  position: relative;
+  height: 170px;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 2px solid transparent;
+  padding: 0;
+  transition: all 0.25s ease;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &.active, &:hover {
+    border-color: $gold;
+    transform: translateY(-3px);
+  }
+}
+
+.mini-space-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 35%, rgba(8, 6, 5, 0.88) 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  padding: 0.9rem 1rem;
+  text-align: left;
+
+  .mini-name {
+    font-family: $font-serif;
+    font-size: 1.1rem;
+    color: #fff;
+  }
+
+  .mini-cap {
+    font-family: $font-sans;
+    font-size: 0.7rem;
+    color: $gold-pale;
+  }
+}

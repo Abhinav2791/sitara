@@ -1,0 +1,110 @@
+@use 'tokens' as *;
+ 
+// ============================================================
+// SITARA LUXURY MIXINS
+// ============================================================
+
+@mixin respond-to($bp) {
+  @if $bp == sm    { @media (min-width: $bp-sm)  { @content; } }
+  @if $bp == md    { @media (min-width: $bp-md)  { @content; } }
+  @if $bp == lg    { @media (min-width: $bp-lg)  { @content; } }
+  @if $bp == xl    { @media (min-width: $bp-xl)  { @content; } }
+  @if $bp == 2xl   { @media (min-width: $bp-2xl) { @content; } }
+}
+
+@mixin respond-above($bp) {
+  @include respond-to($bp) { @content; }
+}
+
+@mixin respond-below($bp) {
+  @if $bp == sm    { @media (max-width: #{$bp-sm - 1})  { @content; } }
+  @if $bp == md    { @media (max-width: #{$bp-md - 1})  { @content; } }
+  @if $bp == lg    { @media (max-width: #{$bp-lg - 1})  { @content; } }
+  @if $bp == xl    { @media (max-width: #{$bp-xl - 1})  { @content; } }
+}
+
+@mixin container {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  @include respond-below(md) { padding: 0 1.25rem; }
+}
+
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin absolute-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
+
+@mixin gold-text {
+  background: linear-gradient(135deg, #FFF5D4 0%, $gold-bright 25%, $gold 60%, $gold-light 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+@mixin section-heading {
+  font-family: $font-serif;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+  color: $ivory;
+}
+
+@mixin glass-card {
+  background: rgba(20, 15, 12, 0.72);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba($gold, 0.18);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+@mixin glass-surface {
+  background: rgba(14, 11, 9, 0.82);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba($gold, 0.2);
+}
+
+@mixin hover-lift {
+  transition: transform $transition-base, box-shadow $transition-base, border-color $transition-base;
+  &:hover {
+    transform: translateY(-6px);
+    border-color: rgba($gold, 0.45);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 30px rgba($gold, 0.15);
+  }
+}
+
+@mixin gold-button {
+  background: linear-gradient(135deg, #FBE599 0%, $gold 50%, #B8922C 100%);
+  color: #0B0806;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  box-shadow: 0 8px 24px rgba($gold, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  transition: all $transition-base;
+
+  &:hover {
+    box-shadow: 0 12px 32px rgba($gold, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    transform: translateY(-2px);
+    filter: brightness(1.06);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+@mixin reduced-motion {
+  @media (prefers-reduced-motion: reduce) { @content; }
+}
+

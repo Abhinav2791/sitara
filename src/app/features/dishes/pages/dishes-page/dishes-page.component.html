@@ -1,0 +1,48 @@
+<div class="dishes-page">
+  <div class="page-hero">
+    <img src="assets/sitara/food/biryani.jpg" alt="Sitara Signature Biryani" class="page-hero__bg">
+    <div class="page-hero__overlay"></div>
+    <div class="page-hero__content container">
+      <p class="section-label">CULINARY SIGNATURES</p>
+      <h1 class="page-hero__title">Signature Dishes</h1>
+      <p class="page-hero__sub">
+        Handpicked favourites perfected over two decades — from slow-sealed clay-pot biryanis to sizzling tandoori creations.
+      </p>
+    </div>
+  </div>
+
+  <section class="dishes-section container">
+    <div class="filter-bar" role="tablist" aria-label="Filter signature dishes">
+      <button *ngFor="let f of filters"
+              type="button"
+              class="filter-btn"
+              [class.active]="activeFilter === f.id"
+              (click)="activeFilter = f.id">
+        {{ f.label }}
+      </button>
+    </div>
+
+    <div class="dishes-grid">
+      <article *ngFor="let dish of filteredDishes" class="sig-card">
+        <div class="sig-card__img-wrap" *ngIf="dish.image">
+          <img [src]="dish.image" [alt]="dish.name" class="sig-card__img" loading="lazy">
+          <span class="diet-badge" [class.is-veg]="dish.dietary === 'veg'">
+            {{ dish.dietary === 'veg' ? 'PURE VEG' : 'NON-VEG' }}
+          </span>
+        </div>
+        <div class="sig-card__body">
+          <h3>{{ dish.name }}</h3>
+          <p>{{ dish.description }}</p>
+          <div class="sig-card__tags" *ngIf="dish.tags?.length">
+            <span *ngFor="let t of dish.tags" class="tag-pill">{{ t }}</span>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="dishes-cta">
+      <a routerLink="/menu" class="btn-primary">View Full Menu</a>
+      <a routerLink="/reservations" class="btn-outline">Reserve a Table</a>
+    </div>
+  </section>
+</div>

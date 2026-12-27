@@ -1,0 +1,62 @@
+<div class="ambience-page">
+  <div class="page-hero">
+    <img [src]="activeSpace.image" [alt]="activeSpace.name" class="page-hero__bg">
+    <div class="page-hero__overlay"></div>
+    <div class="page-hero__content container">
+      <p class="section-label">OUR SPACES</p>
+      <h1 class="page-hero__title">Ambience & Dining Halls</h1>
+      <p class="page-hero__sub">
+        Explore every room inside Sitara — from the vaulted chandelier hall to intimate family booths and open-air seating.
+      </p>
+    </div>
+  </div>
+
+  <section class="ambience-section container">
+    <!-- Interactive Space Tabs -->
+    <div class="space-tabs" role="tablist">
+      <button *ngFor="let s of spaces; let i = index"
+              type="button"
+              class="space-tab-btn"
+              [class.active]="activeSpaceIndex === i"
+              (click)="activeSpaceIndex = i">
+        {{ s.name }}
+      </button>
+    </div>
+
+    <!-- Active Space Showcase -->
+    <div class="space-showcase">
+      <div class="space-media">
+        <img [src]="activeSpace.image" [alt]="activeSpace.name" class="space-img">
+      </div>
+      <div class="space-info">
+        <span class="space-capacity">{{ activeSpace.capacity }}</span>
+        <h2>{{ activeSpace.name }}</h2>
+        <p class="space-subtitle">{{ activeSpace.subtitle }}</p>
+        <div class="gold-divider gold-divider--left"></div>
+        <p class="space-desc">{{ activeSpace.description }}</p>
+        <ul class="space-highlights">
+          <li *ngFor="let h of activeSpace.highlights">✦ {{ h }}</li>
+        </ul>
+        <div class="space-actions">
+          <a routerLink="/reservations" class="btn-primary">Reserve This Space</a>
+          <a routerLink="/gallery" class="btn-outline">View Gallery</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- All Spaces Overview Grid -->
+    <div class="spaces-grid">
+      <button *ngFor="let s of spaces; let i = index"
+              type="button"
+              class="mini-space-card"
+              [class.active]="activeSpaceIndex === i"
+              (click)="activeSpaceIndex = i">
+        <img [src]="s.image" [alt]="s.name" loading="lazy">
+        <div class="mini-space-overlay">
+          <span class="mini-name">{{ s.name }}</span>
+          <span class="mini-cap">{{ s.capacity }}</span>
+        </div>
+      </button>
+    </div>
+  </section>
+</div>

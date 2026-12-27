@@ -1,0 +1,70 @@
+<div class="story-page">
+  <!-- Header Banner -->
+  <div class="page-hero">
+    <img src="assets/sitara/interior/interior.jpg" alt="Sitara Grand Dining Hall" class="page-hero__bg">
+    <div class="page-hero__overlay"></div>
+    <div class="page-hero__content container">
+      <p class="section-label">THE SITARA LEGACY</p>
+      <h1 class="page-hero__title">Our Story & Heritage</h1>
+      <p class="page-hero__sub">
+        More than two decades of royal hospitality, stone-ground spices, and unforgettable family feasts in Rajamahendravaram.
+      </p>
+    </div>
+  </div>
+
+  <!-- Heritage Intro -->
+  <section class="story-section container">
+    <div class="story-grid">
+      <div class="story-media">
+        <img src="assets/sitara/interior/dining-hall.jpg" alt="Sitara Dining Hall Ambience" class="story-img">
+      </div>
+      <div class="story-copy">
+        <p class="section-label section-label--no-star">EST. 2005 · RAJAHMUNDRY</p>
+        <h2>Where Every Meal Becomes a Memory</h2>
+        <div class="gold-divider gold-divider--left"></div>
+        <p>
+          <strong>Sitara</strong> — meaning <em>star</em> in Sanskrit and Urdu — was conceived as an ode to timeless culinary grandeur on Jawaharlal Nehru Road. Under one vaulted roof, we unite regal Mughlai heritage, vibrant Andhra zest, smoky tandoori craft, and delicate Oriental flavours.
+        </p>
+        <p>
+          Every recipe honours unhurried craftsmanship: aromatic dum biryanis sealed in clay, pure ghee gravies simmered gently, and gracious service designed around families celebrating life's finest moments.
+        </p>
+        <div class="story-actions">
+          <a routerLink="/menu" class="btn-primary">Explore Royal Menu</a>
+          <a routerLink="/reservations" class="btn-outline">Reserve a Table</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Three Pillars of Craft -->
+  <section class="pillars-band">
+    <div class="container">
+      <div class="band-header">
+        <p class="section-label">OUR PHILOSOPHY</p>
+        <h2>Three Pillars of Sitara</h2>
+      </div>
+      <div class="pillars-grid">
+        <div *ngFor="let p of pillars" class="pillar-box">
+          <span class="pillar-box__icon">{{ p.icon }}</span>
+          <h3>{{ p.title }}</h3>
+          <p>{{ p.desc }}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Journey Timeline -->
+  <section class="timeline-section container">
+    <div class="band-header">
+      <p class="section-label">OUR JOURNEY</p>
+      <h2>Two Decades of Excellence</h2>
+    </div>
+    <div class="timeline-grid">
+      <div *ngFor="let m of milestones" class="timeline-card">
+        <span class="timeline-year">{{ m.year }}</span>
+        <h3>{{ m.title }}</h3>
+        <p>{{ m.desc }}</p>
+      </div>
+    </div>
+  </section>
+</div>

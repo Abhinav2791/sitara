@@ -1,0 +1,78 @@
+// ============================================================
+// SITARA ULTRA-LUXURY DESIGN TOKENS
+// ============================================================
+
+// Color Palette — Deep Midnight Obsidian & 24K Radiant Gold
+$obsidian:     #080605;
+$noir:         #0E0B08;
+$espresso:     #0D0A08;
+$dark-walnut:  #16120E;
+$surface-dark: #1A1410;
+$surface-card: rgba(22, 17, 13, 0.78);
+$surface-glass: rgba(24, 19, 15, 0.65);
+
+// Gold & Champagne Accents
+$gold:         #D4AF37;
+$gold-primary: #D4AF37;
+$gold-bright:  #FBE599;
+$gold-light:   #E5C578;
+$gold-pale:    #F6E7C4;
+$champagne:    #EDE0C8;
+$gold-deep:    #9A792E;
+$gold-dark:    #6E531B;
+
+// Neutrals & Highlights
+$ivory:        #FAF8F5;
+$cream:        #F3ECE2;
+$muted:        #B5AB9E;
+$muted-dark:   #786E63;
+$white:        #FFFFFF;
+
+$burgundy:     #521B21;
+$botanical:    #4A5B40;
+
+// Typography — Strictly 2 Font Families Across Entire Website
+// 1. Display / Headings: Cormorant Garamond
+// 2. Body / Small Text / UI / Numbers: Jost
+$font-serif:  'Cormorant Garamond', serif;
+$font-sans:   'Jost', sans-serif;
+
+// Standardized Proportional Font Sizes
+$font-size-hero:    clamp(2.5rem, 5.5vw, 4.25rem);
+$font-size-h2:      clamp(1.85rem, 3.2vw, 2.75rem);
+$font-size-h3:      clamp(1.35rem, 2vw, 1.65rem);
+$font-size-h4:      1.15rem;
+$font-size-h5:      1rem;
+$font-size-body:    0.95rem;
+$font-size-nav:     0.78rem;
+$font-size-badge:   0.72rem;
+
+// Spacing
+$space-xs:   0.25rem;
+$space-sm:   0.5rem;
+$space-md:   1rem;
+$space-lg:   2rem;
+$space-xl:   4rem;
+$space-2xl:  8rem;
+
+// Breakpoints
+$bp-sm:  576px;
+$bp-md:  768px;
+$bp-lg:  1024px;
+$bp-xl:  1280px;
+$bp-2xl: 1536px;
+
+// Transitions
+$transition-fast:   0.2s ease;
+$transition-base:   0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+$transition-slow:   0.7s cubic-bezier(0.25, 1, 0.5, 1);
+$transition-cinematic: 1.1s cubic-bezier(0.16, 1, 0.3, 1);
+
+// Z-indices
+$z-base:      1;
+$z-overlay:   10;
+$z-dropdown:  50;
+$z-modal:     1000;
+$z-navbar:    2000;
+$z-loader:    10000;
+

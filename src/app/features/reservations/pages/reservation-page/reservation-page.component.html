@@ -1,0 +1,232 @@
+<div class="reservation-page">
+  <!-- Header Banner -->
+  <div class="reservation-page__header">
+    <div class="header-bg">
+      <img src="assets/sitara/interior/interior.jpg" alt="Sitara Dining Hall" aria-hidden="true">
+      <div class="header-overlay"></div>
+    </div>
+    <div class="header-content">
+      <span class="sub-label">Reserve Your Experience</span>
+      <h1 class="page-title">Table Reservations</h1>
+      <p class="page-desc">
+        Experience exquisite multi-cuisine culinary art at Sitara. Book your table in advance for an unforgettable dining experience.
+      </p>
+    </div>
+  </div>
+
+  <!-- Reservation Body -->
+  <div class="reservation-page__body">
+    <div class="container">
+      <div class="reservation-grid">
+        <!-- Form Column -->
+        <div class="form-card">
+          <div class="form-header">
+            <div class="gold-badge">Instant Confirmation</div>
+            <h2>Book a Table</h2>
+            <p>Please fill out the form below. We will confirm your reservation promptly.</p>
+          </div>
+
+          <!-- Success Alert -->
+          <div *ngIf="state === 'success'" class="alert-box success">
+            <div class="alert-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+              </svg>
+            </div>
+            <div class="alert-text">
+              <h4>Table Reserved!</h4>
+              <p>{{ message || 'Your reservation request has been received. Our team will contact you shortly to confirm.' }}</p>
+            </div>
+            <button class="btn btn--outline" (click)="state = 'idle'">Book Another Table</button>
+          </div>
+
+          <!-- Error Alert -->
+          <div *ngIf="state === 'error'" class="alert-box error">
+            <div class="alert-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="8" x2="12" y2="12"></line>
+                <line x1="12" y1="16" x2="12.01" y2="16"></line>
+              </svg>
+            </div>
+            <div class="alert-text">
+              <h4>Booking Notice</h4>
+              <p>{{ message }}</p>
+            </div>
+          </div>
+
+          <!-- The Booking Form -->
+          <form *ngIf="state !== 'success'" [formGroup]="form" (ngSubmit)="submit()" class="booking-form" novalidate>
+            <div class="form-row">
+              <div class="form-group" [class.has-error]="f['name'].touched && f['name'].invalid">
+                <label for="res-name">Full Name *</label>
+                <div class="input-wrap">
+                  <input id="res-name" type="text" formControlName="name" placeholder="e.g. Abhiram Varma" />
+                </div>
+                <span class="field-error" *ngIf="f['name'].touched && f['name'].errors?.['required']">Name is required</span>
+                <span class="field-error" *ngIf="f['name'].touched && f['name'].errors?.['minlength']">Minimum 2 characters</span>
+              </div>
+
+              <div class="form-group" [class.has-error]="f['phone'].touched && f['phone'].invalid">
+                <label for="res-phone">Phone Number *</label>
+                <div class="input-wrap">
+                  <input id="res-phone" type="tel" formControlName="phone" placeholder="+91 98765 43210" />
+                </div>
+                <span class="field-error" *ngIf="f['phone'].touched && f['phone'].errors?.['required']">Phone is required</span>
+                <span class="field-error" *ngIf="f['phone'].touched && f['phone'].errors?.['pattern']">Enter a valid phone number</span>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group" [class.has-error]="f['email'].touched && f['email'].invalid">
+                <label for="res-email">Email Address (Optional)</label>
+                <div class="input-wrap">
+                  <input id="res-email" type="email" formControlName="email" placeholder="you@domain.com" />
+                </div>
+                <span class="field-error" *ngIf="f['email'].touched && f['email'].errors?.['email']">Enter a valid email</span>
+              </div>
+
+              <div class="form-group" [class.has-error]="f['guests'].touched && f['guests'].invalid">
+                <label for="res-guests">Number of Guests *</label>
+                <div class="input-wrap select-wrap">
+                  <select id="res-guests" formControlName="guests">
+                    <option [value]="1">1 Person</option>
+                    <option [value]="2">2 People (Couple)</option>
+                    <option [value]="3">3 People</option>
+                    <option [value]="4">4 People (Family Table)</option>
+                    <option [value]="5">5 People</option>
+                    <option [value]="6">6 People</option>
+                    <option [value]="8">8 People (Large Group)</option>
+                    <option [value]="10">10+ People (Party Hall / Banquet)</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group" [class.has-error]="f['date'].touched && f['date'].invalid">
+                <label for="res-date">Date *</label>
+                <div class="input-wrap">
+                  <input id="res-date" type="date" [min]="minDate" formControlName="date" />
+                </div>
+                <span class="field-error" *ngIf="f['date'].touched && f['date'].errors?.['required']">Date is required</span>
+              </div>
+
+              <div class="form-group" [class.has-error]="f['time'].touched && f['time'].invalid">
+                <label for="res-time">Preferred Time Slot *</label>
+                <div class="input-wrap select-wrap">
+                  <select id="res-time" formControlName="time">
+                    <option value="" disabled selected>Select time slot</option>
+                    <optgroup label="Lunch Service">
+                      <option value="12:00 PM">12:00 PM</option>
+                      <option value="12:30 PM">12:30 PM</option>
+                      <option value="01:00 PM">01:00 PM</option>
+                      <option value="01:30 PM">01:30 PM</option>
+                      <option value="02:00 PM">02:00 PM</option>
+                      <option value="02:30 PM">02:30 PM</option>
+                      <option value="03:00 PM">03:00 PM</option>
+                    </optgroup>
+                    <optgroup label="Dinner Service">
+                      <option value="07:00 PM">07:00 PM</option>
+                      <option value="07:30 PM">07:30 PM</option>
+                      <option value="08:00 PM">08:00 PM</option>
+                      <option value="08:30 PM">08:30 PM</option>
+                      <option value="09:00 PM">09:00 PM</option>
+                      <option value="09:30 PM">09:30 PM</option>
+                      <option value="10:00 PM">10:00 PM</option>
+                    </optgroup>
+                  </select>
+                </div>
+                <span class="field-error" *ngIf="f['time'].touched && f['time'].errors?.['required']">Time slot is required</span>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="res-occasion">Occasion</label>
+                <div class="input-wrap select-wrap">
+                  <select id="res-occasion" formControlName="occasion">
+                    <option value="">Casual Dining / Lunch / Dinner</option>
+                    <option value="Birthday Celebration">Birthday Celebration</option>
+                    <option value="Anniversary">Anniversary Celebration</option>
+                    <option value="Family Gathering">Family Gathering</option>
+                    <option value="Business Lunch/Dinner">Business Meeting / Lunch</option>
+                    <option value="Romantic Date">Romantic Dinner Date</option>
+                    <option value="Party">Party / Celebration</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="res-notes">Special Requests or Dietary Notes</label>
+              <textarea id="res-notes" rows="3" formControlName="specialRequests" placeholder="Tell us about table preference, Jain food options, birthday cake arrangements, high chair needs..."></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn--gold-glow" [disabled]="state === 'submitting'">
+                <span *ngIf="state !== 'submitting'">Confirm Table Reservation</span>
+                <span *ngIf="state === 'submitting'">Reserving...</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Sidebar Info Column -->
+        <aside class="info-sidebar">
+          <div class="info-card hours-card">
+            <div class="card-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+            </div>
+            <h3>Dining Hours</h3>
+            <div class="hour-row">
+              <span class="day">Lunch</span>
+              <span class="time">12:00 PM – 04:00 PM</span>
+            </div>
+            <div class="hour-row">
+              <span class="day">Dinner</span>
+              <span class="time">07:00 PM – 11:00 PM</span>
+            </div>
+            <p class="service-note">Open 7 days a week including public holidays</p>
+          </div>
+
+          <div class="info-card contact-card">
+            <div class="card-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+              </svg>
+            </div>
+            <h3>Prefer Calling?</h3>
+            <p>For urgent reservations, banquet hall bookings, or parties exceeding 15 guests, call directly:</p>
+            <a [href]="'tel:' + config.phone" class="phone-link">
+              <span>{{ config.phone }}</span>
+            </a>
+          </div>
+
+          <div class="info-card hospitality-card">
+            <div class="card-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+              </svg>
+            </div>
+            <h3>Sitara Hospitality</h3>
+            <ul class="perks-list">
+              <li>✨ Spacious Air Conditioned Family Cabins & Grand Hall</li>
+              <li>🚗 Dedicated Valet & Car Parking</li>
+              <li>🌿 Authentic Andhra, Tandoori & Chinese Delicacies</li>
+              <li>🎉 Party & Birthday Event Hosting</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+</div>

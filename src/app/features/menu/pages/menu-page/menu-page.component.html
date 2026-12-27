@@ -1,0 +1,153 @@
+<div class="menu-page">
+  <!-- Header -->
+  <div class="menu-page__header">
+    <div class="menu-page__header-bg">
+      <img src="assets/sitara/interior/interior.jpg" alt="" aria-hidden="true">
+      <div class="menu-page__header-overlay"></div>
+    </div>
+    <div class="menu-page__header-content">
+      <a class="back-link" (click)="router.navigateByUrl('/'); $event.preventDefault()" href="/">
+        ← Back to Home
+      </a>
+      <p class="section-label">OUR CUISINE</p>
+      <h1 class="menu-page__title">The Sitara Menu</h1>
+      <div class="gold-divider"></div>
+      <p class="menu-page__subtitle">
+        A curated selection of Indian, Chinese, Mughlai and Continental dishes
+      </p>
+      <p class="menu-page__notice">
+        ⚠️ Menu items and availability are subject to change. Confirm with the restaurant.
+      </p>
+    </div>
+  </div>
+
+  <!-- Search + Filters -->
+  <div class="menu-controls">
+    <div class="container">
+      <!-- Search -->
+      <div class="menu-search">
+        <span class="menu-search__icon" aria-hidden="true">🔍</span>
+        <input
+          type="search"
+          class="menu-search__input"
+          placeholder="Search dishes..."
+          [(ngModel)]="searchQuery"
+          (ngModelChange)="onSearch()"
+          aria-label="Search menu items"
+          id="menu-search">
+        <button *ngIf="searchQuery" class="menu-search__clear" (click)="clearSearch()" aria-label="Clear search">✕</button>
+      </div>
+
+      <!-- Dietary Toggle Switch -->
+      <div class="menu-dietary-toggle" role="group" aria-label="Filter by dietary preference">
+        <button class="dietary-toggle-btn" [class.active]="dietaryFilter === 'all'" (click)="setDietaryFilter('all')">
+          All Dishes
+        </button>
+        <button class="dietary-toggle-btn dietary-toggle-btn--veg" [class.active]="dietaryFilter === 'veg'" (click)="setDietaryFilter('veg')">
+          <span class="diet-dot veg-dot"></span> Pure Veg
+        </button>
+        <button class="dietary-toggle-btn dietary-toggle-btn--nonveg" [class.active]="dietaryFilter === 'non-veg'" (click)="setDietaryFilter('non-veg')">
+          <span class="diet-dot nonveg-dot"></span> Non-Veg
+        </button>
+      </div>
+
+      <!-- Category filters -->
+      <div class="menu-filters" role="group" aria-label="Filter by category">
+        <button class="menu-filter-btn" [class.menu-filter-btn--active]="activeCategory === 'all'"
+                (click)="selectCategory('all')">All</button>
+        <button *ngFor="let cat of categories"
+                class="menu-filter-btn"
+                [class.menu-filter-btn--active]="activeCategory === cat.id"
+                (click)="selectCategory(cat.id)">
+          <span aria-hidden="true">{{ cat.icon }}</span> {{ cat.label }}
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Menu Grid -->
+  <div class="menu-grid-section container">
+    <!-- Empty state -->
+    <div *ngIf="filteredItems.length === 0" class="menu-empty">
+      <div class="menu-empty__icon" aria-hidden="true">🍽️</div>
+      <h2>No dishes found</h2>
+      <p>Try a different search or category.</p>
+      <button class="btn-outline" (click)="clearSearch(); selectCategory('all')">Show All Dishes</button>
+    </div>
+
+    <!-- Results count -->
+    <p *ngIf="filteredItems.length > 0" class="menu-results-count" aria-live="polite">
+      Showing {{ filteredItems.length }} dish{{ filteredItems.length !== 1 ? 'es' : '' }}
+    </p>
+
+    <!-- Grid -->
+    <div class="menu-grid" *ngIf="filteredItems.length > 0">
+      <article *ngFor="let item of filteredItems"
+               class="menu-item-card"
+               (click)="openModal(item)"
+               (keydown.enter)="openModal(item)"
+               tabindex="0"
+               role="button"
+               [attr.aria-label]="'View details for ' + item.name">
+        <!-- Image -->
+        <div class="menu-item-card__img" *ngIf="item.image">
+          <img [src]="item.image" [alt]="item.name" loading="lazy">
+          <span class="menu-item-card__dietary"
+                [attr.aria-label]="item.dietary === 'veg' ? 'Vegetarian' : 'Non-vegetarian'">
+            {{ getDietaryBadge(item.dietary) }}
+          </span>
+        </div>
+        <div class="menu-item-card__img menu-item-card__img--no-photo" *ngIf="!item.image">
+          <span class="menu-item-card__dietary"
+                [attr.aria-label]="item.dietary === 'veg' ? 'Vegetarian' : 'Non-vegetarian'">
+            {{ getDietaryBadge(item.dietary) }}
+          </span>
+          <span class="menu-item-card__placeholder" aria-hidden="true">🍽️</span>
+        </div>
+
+        <!-- Info -->
+        <div class="menu-item-card__body">
+          <div class="menu-item-card__top">
+            <div>
+              <p class="menu-item-card__category">{{ getCategoryLabel(item.category) }}</p>
+              <h3 class="menu-item-card__name">{{ item.name }}</h3>
+            </div>
+            <span *ngIf="item.isSignature" class="menu-item-card__signature" aria-label="Signature dish">★</span>
+          </div>
+          <p class="menu-item-card__desc">{{ item.description }}</p>
+          <div class="menu-item-card__footer">
+            <span *ngIf="item.spiceLevel" class="menu-item-card__spice" [attr.aria-label]="'Spice level ' + item.spiceLevel">
+              {{ getSpiceStars(item.spiceLevel) }}
+            </span>
+            <div class="menu-item-card__tags">
+              <span *ngFor="let tag of item.tags" class="tag">{{ tag }}</span>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <!-- Dish Modal -->
+  <div *ngIf="selectedDish" class="dish-modal-backdrop" (click)="closeModal()"
+       role="dialog" aria-modal="true" [attr.aria-label]="'Details for ' + selectedDish.name">
+    <div class="dish-modal" (click)="$event.stopPropagation()">
+      <button class="dish-modal__close" (click)="closeModal()" aria-label="Close">✕</button>
+      <div class="dish-modal__img" *ngIf="selectedDish.image">
+        <img [src]="selectedDish.image" [alt]="selectedDish.name">
+      </div>
+      <div class="dish-modal__body">
+        <p class="dish-modal__category">{{ getDietaryBadge(selectedDish.dietary) }} {{ getCategoryLabel(selectedDish.category) }}</p>
+        <h2 class="dish-modal__name">{{ selectedDish.name }}</h2>
+        <div class="gold-divider"></div>
+        <p class="dish-modal__desc">{{ selectedDish.description }}</p>
+        <div *ngIf="selectedDish.spiceLevel" class="dish-modal__spice">
+          Spice level: {{ getSpiceStars(selectedDish.spiceLevel) }}
+        </div>
+        <p class="dish-modal__note">
+          Menu prices are available at the restaurant.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>

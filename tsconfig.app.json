@@ -1,0 +1,23 @@
+/* To learn more about this file see: https://angular.io/config/tsconfig. */
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "outDir": "./out-tsc/app",
+    "types": []
+  },
+  "files": [
+    "src/main.ts",
+    "src/app/features/home/home.module.ts",
+    "src/app/features/menu/menu.module.ts",
+    "src/app/features/gallery/gallery.module.ts",
+    "src/app/features/reservations/reservations.module.ts",
+    "src/app/features/contact/contact.module.ts"
+  ],
+  "include": [
+    "src/**/*.d.ts",
+    "src/**/*.ts"
+  ],
+  "exclude": [
+    "src/**/*.spec.ts"
+  ]
+}

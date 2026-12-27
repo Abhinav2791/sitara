@@ -1,0 +1,197 @@
+@use '../../../../../styles/tokens' as *;
+@use '../../../../../styles/mixins' as *;
+
+.dishes-page {
+  background: $obsidian;
+  color: $ivory;
+  min-height: 100vh;
+}
+
+.page-hero {
+  position: relative;
+  min-height: 50vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 130px 0 60px;
+  overflow: hidden;
+
+  &__bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.55);
+  }
+
+  &__overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(8, 6, 5, 0.72) 0%, rgba(8, 6, 5, 0.55) 60%, $obsidian 100%);
+  }
+
+  &__content {
+    position: relative;
+    z-index: 2;
+    max-width: 760px;
+  }
+
+  &__title {
+    font-family: $font-serif;
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    font-weight: 400;
+    color: $ivory;
+    margin-bottom: 0.75rem;
+  }
+
+  &__sub {
+    font-family: $font-sans;
+    font-size: 1rem;
+    color: rgba($ivory, 0.82);
+    line-height: 1.7;
+  }
+}
+
+.dishes-section {
+  padding: 4rem 0 6rem;
+}
+
+.filter-bar {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 3rem;
+}
+
+.filter-btn {
+  font-family: $font-sans;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.65rem 1.35rem;
+  border-radius: 999px;
+  border: 1px solid rgba($gold, 0.25);
+  color: rgba($ivory, 0.8);
+  background: rgba(20, 15, 11, 0.7);
+  transition: all 0.25s ease;
+
+  &:hover {
+    border-color: $gold;
+    color: $gold-bright;
+  }
+
+  &.active {
+    background: linear-gradient(135deg, $gold-bright, $gold);
+    color: #0B0806;
+    border-color: $gold;
+  }
+}
+
+.dishes-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.75rem;
+
+  @include respond-below(lg) { grid-template-columns: repeat(2, 1fr); }
+  @include respond-below(sm) { grid-template-columns: 1fr; }
+}
+
+.sig-card {
+  background: rgba(20, 15, 11, 0.8);
+  border: 1px solid rgba($gold, 0.18);
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+
+  &:hover {
+    transform: translateY(-5px);
+    border-color: rgba($gold, 0.45);
+    box-shadow: 0 20px 48px rgba(0, 0, 0, 0.55);
+  }
+
+  &__img-wrap {
+    position: relative;
+    height: 220px;
+    overflow: hidden;
+  }
+
+  &__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+  }
+
+  &:hover &__img { transform: scale(1.06); }
+
+  &__body {
+    padding: 1.5rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+
+    h3 {
+      font-family: $font-serif;
+      font-size: 1.45rem;
+      font-weight: 500;
+      color: $ivory;
+      margin-bottom: 0.45rem;
+    }
+
+    p {
+      font-family: $font-sans;
+      font-size: 0.9rem;
+      color: rgba($ivory, 0.76);
+      line-height: 1.6;
+      flex: 1;
+    }
+  }
+
+  &__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 1rem;
+  }
+}
+
+.diet-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  font-family: $font-sans;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 0.25rem 0.6rem;
+  border-radius: 3px;
+  background: rgba(198, 40, 40, 0.9);
+  color: #fff;
+
+  &.is-veg { background: rgba(46, 125, 50, 0.92); }
+}
+
+.tag-pill {
+  font-family: $font-sans;
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  padding: 0.2rem 0.55rem;
+  border-radius: 3px;
+  background: rgba($gold, 0.12);
+  color: $gold-pale;
+  border: 1px solid rgba($gold, 0.22);
+}
+
+.dishes-cta {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 3.5rem;
+}
